@@ -30,8 +30,8 @@ project filtering, media playback and copying the citation and email address.
 
 ## Sources and maintenance
 
-- The Scholar link searches for Feiyang Yang and the paper title. Replace it
-  with a verified author profile URL and update the accessible name when available.
+- [Feiyang Yang’s Google Scholar profile](https://scholar.google.com/citations?user=Va3lIYUAAAAJ&hl=en)
+  is linked alongside Email and GitHub.
 - PriDex title, authors and citation follow [arXiv:2611.21908](https://arxiv.org/abs/2611.21908).
   The pouring demonstration is from [Yanghong Liu and the PriDex team](https://yanghong-liu.github.io/pridex.html#task-demos).
   The [public clip](https://yanghong-liu.github.io/assets/pridex-pouring.mp4) is
