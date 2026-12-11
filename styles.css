@@ -17,6 +17,12 @@
   font-style: italic;
   font-display: swap;
 }
+@font-face {
+  font-family: "Noto Serif Name";
+  src: url("assets/fonts/name.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+6768, U+98DE, U+6D0B;
+}
 :root {
   color-scheme: light dark;
   --paper: light-dark(#fff, #11151f);
@@ -145,8 +151,14 @@ button, a { transition: color .18s, background-color .2s; }
 }
 .intro { grid-area: intro; align-self: end; }
 h1 { font-size: clamp(3rem, 5.1vw, 3.85rem); line-height: 1.09; font-weight: 560; letter-spacing: -.026em; word-spacing: .045em; }
-.alias { font-size: .54em; font-style: italic; font-weight: 400; color: var(--muted); letter-spacing: -.015em; white-space: nowrap; }
-.byline { color: var(--blue); margin-top: 9px; font-size: 1.08rem; font-weight: 520; letter-spacing: -.012em; }
+.name-zh {
+  font: 400 .54em/1.1 "Noto Serif Name", "Songti SC", "Noto Serif CJK SC", serif;
+  color: var(--muted);
+  letter-spacing: .055em;
+  white-space: nowrap;
+  vertical-align: .06em;
+}
+.byline { color: var(--blue); margin-top: 9px; font-size: 1.08rem; font-weight: 520; letter-spacing: -.012em; text-wrap: balance; }
 .bio { grid-area: bio; margin-top: 22px; font-size: 1.02rem; letter-spacing: -.008em; line-height: 1.73; }
 .bio p { text-wrap: pretty; }
 .bio p + p { margin-top: 12px; }
@@ -232,8 +244,22 @@ h1 { font-size: clamp(3rem, 5.1vw, 3.85rem); line-height: 1.09; font-weight: 560
 .cube i:nth-child(6) { transform: translateY(50%) rotateX(-90deg); --face: #7ba2ff88; }
 
 /* Publications */
-.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
 .filters button { font-size: .86rem; padding: 6px 14px; }
+.author-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 20px;
+  margin-top: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+}
+.author-key b, .authors sup { color: var(--blue); font-weight: 630; }
+.author-key b { font-size: 1.08em; }
+.authors > span { white-space: nowrap; }
+.authors sup { font-size: .74em; line-height: 0; vertical-align: .42em; margin-inline-start: 2px; }
 #research { overflow-anchor: none; }
 /* Keep the controls at the same scroll position even with one result. */
 #research:has(.project[hidden]) { min-height: calc(100svh - var(--bar) - 19rem); }
@@ -261,6 +287,8 @@ h3 a { color: inherit; }
 .project p { margin-top: 8px; }
 .project .authors { font-size: .91rem; text-wrap: pretty; }
 .project .venue { font-size: .8725rem; color: var(--muted); margin-top: 5px; }
+.venue cite { font: italic 700 1rem/1.35 var(--serif); color: var(--ink); }
+.conference cite { color: inherit; }
 .links { display: flex; gap: 23px; margin-top: 10px; flex-wrap: wrap; font-size: .9rem; font-weight: 530; }
 .links a { padding-block: 2px; }
 .showcase { min-width: 0; }
@@ -325,7 +353,8 @@ h3 a { color: inherit; }
 #contact { margin-top: 46px; }
 #contact p { margin-top: 14px; }
 .email { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 510; }
-.email button { color: var(--muted); }
+.email a { overflow-wrap: anywhere; }
+.email button { color: var(--muted); flex-shrink: 0; }
 .footer { margin-top: 54px; border-top: 1px solid var(--line); padding-block: 22px 32px; display: flex; justify-content: space-between; color: var(--muted); font-size: .84rem; }
 .footer a { color: inherit; }
 
@@ -467,7 +496,8 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   .gallery-bar { gap: 6px; font-size: .79rem; }
   dialog { padding: 15px; }
   dialog h2 { font-size: 1.38rem; }
-  .section-heading { flex-wrap: wrap; gap: 12px; padding-bottom: 11px; }
+  .section-heading { flex-wrap: wrap; gap: 12px; }
+  .author-key { gap: 2px 13px; font-size: .77rem; }
   .filters button { font-size: .8rem; padding: 6px 9px; }
   .profile-links { gap: 12px; }
   .profile-links a { font-size: .875rem; }
@@ -481,7 +511,7 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   .theme { width: 36px; height: 36px; font-size: .95rem; }
   .about { grid-template-columns: 1fr 29%; column-gap: 0; padding-top: 24px; }
   h1 { font-size: 8.25vw; }
-  .byline { font-size: max(.68rem, 3.35vw); }
+  .byline { font-size: max(.68rem, 3.19vw); }
   .bio { margin-top: 13px; }
   .filters { width: 100%; }
   .filters button { flex: auto; padding: 8px 4px; }
@@ -493,6 +523,7 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
 }
 @media (max-width: 374px) {
   .wrap { width: calc(100% - 28px); }
+  .about { grid-template-columns: 1fr 26%; }
   nav.track a { padding-inline: 7px; }
   nav.track a, .filters button { font-size: .74rem; }
   .filters button { padding-inline: 6px; }

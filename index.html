@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Feiyang Yang · Robotics &amp; Embodied Intelligence</title>
-  <meta name="description" content="Feiyang Yang (Felix). Research on visuo-tactile manipulation, dexterous robot learning, and musculoskeletal control.">
+  <title>Feiyang Yang 杨飞洋 · Reinforcement Learning &amp; Robot Learning</title>
+  <meta name="description" content="Feiyang Yang (杨飞洋) studies reinforcement learning and robot learning, with a focus on dexterous manipulation, human demonstrations, and tactile feedback.">
   <link rel="canonical" href="https://felixyangucas.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Feiyang Yang · Robotics &amp; Embodied Intelligence">
-  <meta property="og:description" content="Research in robot learning, dexterous manipulation, and human motor skills.">
+  <meta property="og:title" content="Feiyang Yang 杨飞洋 · Reinforcement Learning &amp; Robot Learning">
+  <meta property="og:description" content="Research on how robots learn dexterous skills from human demonstrations, touch, and practice.">
   <meta property="og:url" content="https://felixyangucas.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,8 +84,8 @@
   <main id="main" class="wrap">
     <section class="about" id="about" aria-labelledby="hero-title">
       <div class="intro">
-        <h1 id="hero-title">Feiyang Yang <span class="alias">(Felix)</span></h1>
-        <p class="byline">Robotics &amp; Embodied Intelligence</p>
+        <h1 id="hero-title">Feiyang Yang <span class="name-zh" lang="zh-Hans">杨飞洋</span></h1>
+        <p class="byline">Reinforcement Learning &amp; Robot Learning</p>
       </div>
       <div class="hand">
         <img src="assets/hand.webp" width="1254" height="1254" alt="A mechanical hand reaching for a blue glass cube" fetchpriority="high" draggable="false">
@@ -94,11 +94,11 @@
         </button>
       </div>
       <div class="bio">
-        <p>I study how robots learn physical skills from people. My work spans <a href="#cpac">visuo-tactile manipulation</a>, <a href="#pridex">bimanual dexterity</a>, <a href="#synergy">musculoskeletal control</a>, and <a href="#backhand">tactile sensing</a>.</p>
-        <p>How do two hands coordinate to pour water? How do fingers shift their grip during a badminton stroke? I use reinforcement learning and human motion data to study how these skills emerge.</p>
+        <p>I’m interested in how robots can learn dexterous skills by watching people and refine them through reinforcement learning.</p>
+        <p>I study how robots learn <a href="#pridex">two-handed tasks from video</a> and use <a href="#cpac">tactile feedback</a> to adjust their movements. My work on badminton explores how <a href="#synergy">muscle coordination</a> and <a href="#backhand">grip pressure</a> shape a stroke.</p>
       </div>
       <div class="profile-links" aria-label="Profile links">
-        <a href="mailto:feiyang.yang0627@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
+        <a href="mailto:yangfeiyang23@mails.ucas.ac.cn"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
         <a href="https://scholar.google.com/citations?user=Va3lIYUAAAAJ&amp;hl=en"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
         <a href="https://github.com/yangfeiyang-123"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
       </div>
@@ -116,6 +116,12 @@
         <span class="sr-only" id="result-count" role="status"></span>
       </div>
 
+      <div class="author-key" role="group" aria-label="Author contributions">
+        <span><b aria-hidden="true">*</b> Co-first authors</span>
+        <span><b aria-hidden="true">‡</b> Co-second authors</span>
+        <span><b aria-hidden="true">†</b> Corresponding author</span>
+      </div>
+
       <article class="project" id="cpac" data-topic="conference" aria-labelledby="cpac-title">
         <div class="showcase" data-label="CPAC" data-credit="Meng et al. · CPAC · AAAI 2027" data-interval="8100" role="group" aria-label="CPAC experiments and method">
           <a class="visual" href="assets/cpac-tasks.webp" data-dialog="demo" aria-label="Explore the CPAC tasks and tactile observations">
@@ -128,8 +134,8 @@
         </div>
         <div>
           <h3 id="cpac-title">CPAC: Contact-Primed Action Chunking for <span>Visuo-Tactile</span> Manipulation</h3>
-          <p class="authors">Xinpan&nbsp;Meng, Pengwei&nbsp;Zhang, Zhenyan&nbsp;Zhu, <strong>Feiyang&nbsp;Yang</strong>, Zhenghua&nbsp;Ma, Luoyang&nbsp;Bian, Haoran&nbsp;Shen, Houcheng&nbsp;Li, Long&nbsp;Cheng</p>
-          <p class="venue">Accepted at <a class="conference" href="https://aaai.org/conference/aaai/aaai-27/" aria-label="AAAI 2027 conference website">AAAI 2027<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></p>
+          <p class="authors"><span>Xinpan&nbsp;Meng<sup title="First author" aria-label="First author">1st</sup></span>, Pengwei&nbsp;Zhang, Zhenyan&nbsp;Zhu, <strong>Feiyang&nbsp;Yang</strong>, Zhenghua&nbsp;Ma, Luoyang&nbsp;Bian, Haoran&nbsp;Shen, Houcheng&nbsp;Li, Long&nbsp;Cheng</p>
+          <p class="venue">Accepted at <a class="conference" href="https://aaai.org/conference/aaai/aaai-27/" aria-label="AAAI 2027 conference website"><cite>AAAI 2027</cite><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></p>
           <p>CPAC uses touch to anticipate changes in contact and plan the robot’s next actions. The robot succeeded in 90 of 120 trials across four tasks.</p>
           <div class="links">
             <a href="assets/cpac-method.webp" data-dialog="demo" data-figure="1"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Method</a>
@@ -154,8 +160,8 @@
         </div>
         <div>
           <h3 id="pridex-title"><a href="https://arxiv.org/abs/2611.21908">From Human Videos to Bimanual Dexterous Manipulation Data: <span>Confidence-Guided</span> RL Refinement of Video Priors</a></h3>
-          <p class="authors">Yanghong&nbsp;Liu, Yang&nbsp;Chen, Kailang&nbsp;Xu, Bang&nbsp;Du, <strong>Feiyang&nbsp;Yang</strong>, Jiawei&nbsp;Xia, Zhengtao&nbsp;Yao, Yubiao&nbsp;Zhang, Masayoshi&nbsp;Tomizuka, Ruihai&nbsp;Wu, Wei&nbsp;Zhan</p>
-          <p class="venue">arXiv 2026</p>
+          <p class="authors"><span>Yanghong&nbsp;Liu<sup title="Co-first author" aria-label="Co-first author">*</sup></span>, <span>Yang&nbsp;Chen<sup title="Co-first author" aria-label="Co-first author">*</sup></span>, <span>Kailang&nbsp;Xu<sup title="Co-second author" aria-label="Co-second author">‡</sup></span>, <span>Bang&nbsp;Du<sup title="Co-second author" aria-label="Co-second author">‡</sup></span>, <span><strong>Feiyang&nbsp;Yang</strong><sup title="Third author" aria-label="Third author">3rd</sup></span>, Jiawei&nbsp;Xia, Zhengtao&nbsp;Yao, Yubiao&nbsp;Zhang, Masayoshi&nbsp;Tomizuka, <span>Ruihai&nbsp;Wu<sup title="Corresponding author" aria-label="Corresponding author">†</sup></span>, Wei&nbsp;Zhan</p>
+          <p class="venue"><cite>arXiv 2026</cite></p>
           <p>PriDex turns human videos into robot demonstrations. When an object is hard to track, it gives more weight to the motion of the person’s wrists.</p>
           <div class="links">
             <a href="https://arxiv.org/pdf/2611.21908"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
@@ -177,8 +183,8 @@
         </div>
         <div>
           <h3 id="synergy-title"><a href="https://doi.org/10.1109/TBME.2026.3651379">Muscle Synergy-Guided Reinforcement Learning for Embodied Musculoskeletal Motion Skill Learning</a></h3>
-          <p class="authors">Lijun&nbsp;Han, Long&nbsp;Cheng, Muyuan&nbsp;Ma, <strong>Feiyang&nbsp;Yang</strong>, Houcheng&nbsp;Li</p>
-          <p class="venue">IEEE TBME 2026</p>
+          <p class="authors"><span>Lijun&nbsp;Han<sup title="First author" aria-label="First author">1st</sup></span>, <span>Long&nbsp;Cheng<sup title="Corresponding author" aria-label="Corresponding author">†</sup></span>, Muyuan&nbsp;Ma, <strong>Feiyang&nbsp;Yang</strong>, <span>Houcheng&nbsp;Li<sup title="Corresponding author" aria-label="Corresponding author">†</sup></span></p>
+          <p class="venue"><cite>IEEE TBME 2026</cite></p>
           <p>We used muscle coordination patterns to teach a simulated arm four badminton net shots. It tracked expert movement while using up to 14.9% less energy than the PPO baseline.</p>
           <div class="links">
             <a href="https://doi.org/10.1109/TBME.2026.3651379"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
@@ -200,8 +206,8 @@
         </div>
         <div>
           <h3 id="backhand-title"><a href="https://doi.org/10.1109/EMBC58623.2025.11254328">Preliminary study on the badminton backhand skill analysis based on the tactile glove</a></h3>
-          <p class="authors">Haoyang&nbsp;Tian, Yuan&nbsp;Gao, <strong>Feiyang&nbsp;Yang</strong>, Zhengwei&nbsp;Li, Long&nbsp;Cheng</p>
-          <p class="venue">IEEE EMBC 2025</p>
+          <p class="authors"><span>Haoyang&nbsp;Tian<sup title="First and corresponding author" aria-label="First and corresponding author">1st,†</sup></span>, Yuan&nbsp;Gao, <span><strong>Feiyang&nbsp;Yang</strong><sup title="Third author" aria-label="Third author">3rd</sup></span>, Zhengwei&nbsp;Li, <span>Long&nbsp;Cheng<sup title="Corresponding author" aria-label="Corresponding author">†</sup></span></p>
+          <p class="venue"><cite>IEEE EMBC 2025</cite></p>
           <p>A glove with 48 pressure sensors recorded how four players gripped a racket. We used those signals to distinguish four backhand strokes and measure each finger’s contribution.</p>
           <div class="links">
             <a href="https://doi.org/10.1109/EMBC58623.2025.11254328"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
@@ -215,9 +221,9 @@
 
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p>I’d love to exchange ideas about robot learning, tactile manipulation, or human-inspired movement.</p>
+      <p>I’d love to hear from people working on reinforcement learning, robot learning, and dexterous manipulation.</p>
       <div class="email">
-        <a href="mailto:feiyang.yang0627@gmail.com">feiyang.yang0627@gmail.com</a>
+        <a href="mailto:yangfeiyang23@mails.ucas.ac.cn">yangfeiyang23@mails.ucas.ac.cn</a>
         <button type="button" class="icon-button" data-copy=".email a" aria-label="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
       </div>
     </section>

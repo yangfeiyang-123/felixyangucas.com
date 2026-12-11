@@ -1,4 +1,4 @@
-# Feiyang Yang’s academic homepage
+# Feiyang Yang 杨飞洋
 
 [felixyangucas.com](https://felixyangucas.com/) is served from the root of
 `yangfeiyang-123/felixyangucas.com` on GitHub Pages.
@@ -44,6 +44,9 @@ filters, media playback and copying citations and the email address.
 
 - [Feiyang Yang’s Google Scholar profile](https://scholar.google.com/citations?user=Va3lIYUAAAAJ&hl=en)
   is linked alongside Email and GitHub.
+- Keep the published order in author lists and BibTeX. Contribution markers
+  belong only on the displayed bylines. PriDex groups the two pairs of
+  equal contributors as co-first and co-second, followed by Feiyang as third.
 - PriDex title, authors and citation follow [arXiv:2611.21908](https://arxiv.org/abs/2611.21908).
   The real-robot clips are from [Yanghong Liu and the PriDex team](https://yanghong-liu.github.io/pridex.html#task-demos).
   [Pouring](https://yanghong-liu.github.io/assets/pridex-pouring.mp4),
@@ -79,7 +82,8 @@ filters, media playback and copying citations and the email address.
   illustration. No publication uses a generated illustration.
 - The previous Software section is preserved in Git at `3c8d22e`. Its [Harbor](https://github.com/yangfeiyang-123/Harbor)
   icon and license are still in `assets/`. Inter and Source Serif 4 are hosted
-  locally, with SIL Open Font Licenses in `assets/fonts/`.
+  locally, with SIL Open Font Licenses in `assets/fonts/`. The small
+  `name.woff2` file is a Noto Serif CJK SC subset for 杨飞洋.
 
 ## Deployment
 
