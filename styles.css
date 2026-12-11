@@ -237,16 +237,11 @@ h1 { font-size: clamp(3rem, 5.1vw, 3.85rem); line-height: 1.09; font-weight: 560
 #research { overflow-anchor: none; }
 /* Keep the controls at the same scroll position even with one result. */
 #research:has(.project[hidden]) { min-height: calc(100svh - var(--bar) - 19rem); }
-.project.latest { padding-block: 24px; }
-.latest .conference {
+.conference {
   display: inline-flex;
-  justify-self: center;
   align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  border-radius: 50px;
-  background: var(--soft);
-  font-size: .88rem;
+  gap: 4px;
+  color: var(--blue);
   font-weight: 570;
 }
 .conference .icon { width: 1.1em; transition: transform .3s var(--spring); }
@@ -381,6 +376,20 @@ dialog p, .reference button, .overview a { font-size: .92rem; }
 .reference > button { font-weight: 570; background: var(--blue); color: var(--paper); border-radius: 25px; padding: 9px 18px; }
 .overview p, .overview a { display: block; margin-top: 14px; }
 .overview .icon { vertical-align: -.21em; }
+.overview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 18px;
+  font-size: .875rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.overview caption { text-align: left; color: var(--ink); font-weight: 620; margin-bottom: 5px; }
+.overview :is(td, th) { border-block-end: 1px solid var(--line); padding: 6px 9px; }
+.overview th { font-weight: 500; }
+.overview tr > :first-child { text-align: left; }
+.overview thead { color: var(--muted); font-size: .82rem; }
+.overview tfoot > tr > * { color: var(--blue); font-weight: 640; background: var(--soft); border: 0; }
 pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); padding: 18px; border-radius: 8px; user-select: all; }
 .toast {
   position: fixed;
@@ -397,6 +406,18 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   transition: opacity .2s, transform .2s var(--ease);
 }
 .toast:not(:empty) { opacity: 1; transform: translate(-50%, 0); }
+/* Keep the confirmation beside the citation button on narrow screens. */
+.reference > button { vertical-align: middle; }
+.reference .toast {
+  position: static;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 12px;
+  padding: 0;
+  color: var(--text);
+  background: none;
+  transform: none;
+}
 
 @media (hover: hover) and (min-width: 901px) {
   :root { scrollbar-gutter: stable; }
@@ -434,13 +455,13 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
 }
 @media (max-width: 600px) {
   .project { grid-template-columns: minmax(0, 1fr); }
-  .project.latest { gap: 10px; }
-  .latest .conference { justify-self: start; font-size: .81rem; padding: 4px 10px; }
   .dots button { width: 26px; height: 36px; }
   .transport > button { width: 36px; height: 36px; }
   .links { gap: 4px 16px; }
   .links a { min-height: 36px; }
   .showcase { margin-bottom: -10px; }
+  .overview :is(td, th) { padding-inline: 5px; }
+  .overview table { font-size: .81rem; }
   #demo { width: calc(100% - 18px); padding: 12px; }
   #demo h2 { font-size: 1.2rem; }
   .gallery-bar { gap: 6px; font-size: .79rem; }

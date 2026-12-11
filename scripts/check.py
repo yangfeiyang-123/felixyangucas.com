@@ -32,7 +32,8 @@ class Page(HTMLParser):
                 self.links.append(attrs[key])
 
 page = Page()
-page.feed((ROOT / 'index.html').read_text())
+html = (ROOT / 'index.html').read_text()
+page.feed(html)
 styles = (ROOT / 'styles.css').read_text()
 page.links.extend(re.findall(r'url\("([^"]+)"\)', styles))
 assert page.h1_count == 1, 'Expected one primary heading'
@@ -49,5 +50,10 @@ for link in page.links:
 for svg in (ROOT / 'assets').glob('*.svg'):
     ET.parse(svg)
 assert (ROOT / 'CNAME').read_text().strip() == 'felixyangucas.com'
+# A visitor with JavaScript disabled downloads the same citation as the dialog shows.
+for link in page.links:
+    if link.endswith('.bib'):
+        bibtex = (ROOT / link).read_text().strip()
+        assert f'<code>{bibtex}</code>' in html, f'BibTeX mismatch: {link}'
 assert not page.errors, page.errors
 print(f'PASS: {len(page.links)} links/assets, {len(page.ids)} unique IDs, SVG syntax, image alternatives, heading, custom domain')

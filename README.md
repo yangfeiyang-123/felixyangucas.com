@@ -28,7 +28,8 @@ Without JavaScript, links open the papers, PriDex demo, cover figures,
 methods and citations directly. With scripting enabled, native dialogs show the gallery,
 study overviews and copyable BibTeX. Each inline gallery has independent controls.
 PriDex plays muted in view, showing each figure for 5.2 seconds after the
-preceding video ends. The two IEEE galleries display a figure for 6.4 and
+preceding video ends. CPAC shows each figure for 8.1 seconds.
+The two IEEE galleries display a figure for 6.4 and
 7.6 seconds respectively. Playback pauses outside the viewport, when the tab is hidden or
 while a dialog is open. Reduced motion and data saver default to manual play.
 Swipe or use the dots or arrow keys to choose a slide. Expand it to watch a video with
@@ -65,9 +66,15 @@ filters, media playback and copying citations and the email address.
     follows the [abstract](https://pubmed.ncbi.nlm.nih.gov/41336695/) and
     Section III-C. The conclusion gives a different number. The data link
     is the public repository cited in Section II.
-- Feiyang supplied the title of CPAC, first author Xinpan Meng and venue.
-  The badge links to [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/).
+- CPAC’s author order and acceptance were verified in the AAAI 2027 author console.
+  The BibTeX records the accepted paper. Update both `assets/cpac.bib` and the
+  citation in `index.html` when the proceedings assign a DOI and page numbers.
+  The venue links to [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/).
   The article anchor is `#cpac`. Older bookmarks still redirect to it.
+  The gallery opens with the robot tasks (Figure 3), followed by the method
+  (Figure 2), stamping example (Figure 1), action errors (Figure 4) and
+  attention maps (Figure 5). The results dialog uses Tables 1 and 2. The
+  original manuscript and private review links are excluded from this site.
 - The existing decorative mechanical hand in the introduction is a generated
   illustration. No publication uses a generated illustration.
 - The previous Software section is preserved in Git at `3c8d22e`. Its [Harbor](https://github.com/yangfeiyang-123/Harbor)

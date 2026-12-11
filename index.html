@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Feiyang Yang · Robotics &amp; Embodied Intelligence</title>
-  <meta name="description" content="Feiyang Yang (Felix). Publications on robot learning, musculoskeletal control, and tactile sensing in badminton.">
+  <meta name="description" content="Feiyang Yang (Felix). Research on visuo-tactile manipulation, dexterous robot learning, and musculoskeletal control.">
   <link rel="canonical" href="https://felixyangucas.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Feiyang Yang · Robotics &amp; Embodied Intelligence">
@@ -48,6 +48,7 @@
     <symbol id="copy" viewBox="0 0 24 24">
       <rect x="8" y="8" width="13" height="14" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
     </symbol>
+    <symbol id="results" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></symbol>
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7v.25"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24">
       <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>
@@ -93,7 +94,7 @@
         </button>
       </div>
       <div class="bio">
-        <p>I study how robots learn physical skills from people. My work spans <a href="#pridex">dexterous manipulation</a>, <a href="#synergy">musculoskeletal control</a>, and <a href="#backhand">tactile sensing</a>.</p>
+        <p>I study how robots learn physical skills from people. My work spans <a href="#cpac">visuo-tactile manipulation</a>, <a href="#pridex">bimanual dexterity</a>, <a href="#synergy">musculoskeletal control</a>, and <a href="#backhand">tactile sensing</a>.</p>
         <p>How do two hands coordinate to pour water? How do fingers shift their grip during a badminton stroke? I use reinforcement learning and human motion data to study how these skills emerge.</p>
       </div>
       <div class="profile-links" aria-label="Profile links">
@@ -115,11 +116,27 @@
         <span class="sr-only" id="result-count" role="status"></span>
       </div>
 
-      <article class="project latest" id="cpac" data-topic="conference" aria-labelledby="cpac-title">
-        <a class="conference" href="https://aaai.org/conference/aaai/aaai-27/" aria-label="AAAI 2027 conference website">AAAI 2027<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <article class="project" id="cpac" data-topic="conference" aria-labelledby="cpac-title">
+        <div class="showcase" data-label="CPAC" data-credit="Meng et al. · CPAC · AAAI 2027" data-interval="8100" role="group" aria-label="CPAC experiments and method">
+          <a class="visual" href="assets/cpac-tasks.webp" data-dialog="demo" aria-label="Explore the CPAC tasks and tactile observations">
+            <img loading="lazy" src="assets/cpac-tasks.webp" width="2385" height="1405" data-name="Figure 3 · Manipulation tasks" alt="Camera views and corresponding touch signals for four real robot tasks and four examples from the simulation benchmark.">
+            <img hidden loading="lazy" src="assets/cpac-method.webp" width="2520" height="1010" data-name="Figure 2 · CPAC method" alt="Two stages of tactile pretraining lead to a policy that uses predicted contact to guide the next sequence of actions.">
+            <img hidden loading="lazy" src="assets/cpac-concept.webp" width="1210" height="1120" data-name="Figure 1 · Contact prediction" alt="A stamping example contrasts a missed impression with a successful one after the robot adjusts its actions using touch.">
+            <img hidden loading="lazy" src="assets/cpac-gains.webp" width="2455" height="885" data-name="Figure 4 · Action error" alt="Contact priming reduces action error across all phases of stamping and lifting a bottle, with the largest gains during stamping and release.">
+            <img hidden loading="lazy" src="assets/cpac-attention.webp" width="1561" height="1596" data-name="Figure 5 · Tactile history" alt="Two heatmaps show how the encoder and the contact prediction module weight recent tactile observations during a bottle lift.">
+          </a>
+        </div>
         <div>
           <h3 id="cpac-title">CPAC: Contact-Primed Action Chunking for <span>Visuo-Tactile</span> Manipulation</h3>
-          <p class="authors">Xinpan&nbsp;Meng et al.</p>
+          <p class="authors">Xinpan&nbsp;Meng, Pengwei&nbsp;Zhang, Zhenyan&nbsp;Zhu, <strong>Feiyang&nbsp;Yang</strong>, Zhenghua&nbsp;Ma, Luoyang&nbsp;Bian, Haoran&nbsp;Shen, Houcheng&nbsp;Li, Long&nbsp;Cheng</p>
+          <p class="venue">Accepted at <a class="conference" href="https://aaai.org/conference/aaai/aaai-27/" aria-label="AAAI 2027 conference website">AAAI 2027<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></p>
+          <p>CPAC uses touch to anticipate changes in contact and plan the robot’s next actions. The robot succeeded in 90 of 120 trials across four tasks.</p>
+          <div class="links">
+            <a href="assets/cpac-method.webp" data-dialog="demo" data-figure="1"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Method</a>
+            <a href="assets/cpac-tasks.webp" data-dialog="demo" data-figure="0"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Tasks</a>
+            <a href="assets/cpac-gains.webp" data-dialog="cpac-results"><svg class="icon" aria-hidden="true"><use href="#results"/></svg>Results</a>
+            <a href="assets/cpac.bib" download="meng2027cpac.bib" data-dialog="cpac-cite"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
+          </div>
         </div>
       </article>
 
@@ -233,6 +250,21 @@
     </div>
   </dialog>
 
+  <dialog class="reference" id="cpac-cite" aria-labelledby="cpac-cite-title">
+    <form method="dialog">
+      <h2 id="cpac-cite-title">Cite CPAC</h2>
+      <button class="icon-button" aria-label="Close citation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <pre><code>@inproceedings{meng2027cpac,
+  title={{CPAC}: Contact-Primed Action Chunking for Visuo-Tactile Manipulation},
+  author={Meng, Xinpan and Zhang, Pengwei and Zhu, Zhenyan and Yang, Feiyang and Ma, Zhenghua and Bian, Luoyang and Shen, Haoran and Li, Houcheng and Cheng, Long},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027},
+  note={Accepted for publication}
+}</code></pre>
+    <button type="button" data-copy="#cpac-cite code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+  </dialog>
+
   <dialog class="reference" id="citation" aria-labelledby="citation-title">
     <form method="dialog">
       <h2 id="citation-title">Cite PriDex</h2>
@@ -248,6 +280,27 @@
   url={https://arxiv.org/abs/2611.21908}
 }</code></pre>
     <button type="button" data-copy="#citation code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+  </dialog>
+
+  <dialog class="overview" id="cpac-results" aria-labelledby="cpac-heading">
+    <form method="dialog">
+      <h2 id="cpac-heading">CPAC · Experimental results</h2>
+      <button class="icon-button" aria-label="Close results"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <p>When a robot stamps a sheet of paper, it needs to adjust how hard it presses. CPAC predicts how contact will change and uses that prediction to refine the next actions.</p>
+    <table>
+      <caption>Real robot · 30 trials per task</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Successes</th><th scope="col">Rate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Wipe board</th><td>27 / 30</td><td>90.0%</td></tr>
+        <tr><th scope="row">Pull bottle</th><td>21 / 30</td><td>70.0%</td></tr>
+        <tr><th scope="row">Stamp</th><td>16 / 30</td><td>53.3%</td></tr>
+        <tr><th scope="row">Reorient tool in hand</th><td>26 / 30</td><td>86.7%</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Overall</th><td>90 / 120</td><td>75.0%</td></tr></tfoot>
+    </table>
+    <p>CPAC achieved a 75.0% success rate on the robot, 19.2 percentage points above TacForeSight, the best baseline in these trials.</p>
+    <p>In simulation, we tested seven tasks with 100 initial conditions each. CPAC averaged 44.3% success, compared with 32.9% for UniVTAC.</p>
   </dialog>
 
   <dialog class="overview" id="synergy-detail" aria-labelledby="synergy-heading">
