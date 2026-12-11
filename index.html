@@ -48,6 +48,7 @@
     <symbol id="copy" viewBox="0 0 24 24">
       <rect x="8" y="8" width="13" height="14" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
     </symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7v.25"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24">
       <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>
     </symbol>
@@ -114,16 +115,16 @@
         <span class="sr-only" id="result-count" role="status"></span>
       </div>
 
-      <article class="project latest" id="capc" data-topic="conference" aria-labelledby="capc-title">
+      <article class="project latest" id="cpac" data-topic="conference" aria-labelledby="cpac-title">
+        <a class="conference" href="https://aaai.org/conference/aaai/aaai-27/" aria-label="AAAI 2027 conference website">AAAI 2027<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         <div>
-          <div class="announcement"><h3 id="capc-title">CAPC</h3><span>AAAI 2027</span></div>
+          <h3 id="cpac-title">CPAC: Contact-Primed Action Chunking for <span>Visuo-Tactile</span> Manipulation</h3>
           <p class="authors">Xinpan&nbsp;Meng et al.</p>
         </div>
-        <a href="https://aaai.org/conference/aaai/aaai-27/">Conference site<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </article>
 
       <article class="project" id="pridex" data-topic="preprint" aria-labelledby="pridex-title">
-        <div class="showcase" role="group" aria-label="PriDex videos and paper figures">
+        <div class="showcase" data-label="PriDex" data-credit="Liu et al. · arXiv 2026" role="group" aria-label="PriDex videos and paper figures">
           <a class="visual demo-link" href="assets/pridex.mp4" data-dialog="demo" aria-label="View PriDex pouring water at 3× speed">
             <video muted playsinline preload="none" poster="assets/pridex.webp" src="assets/pridex.mp4" data-name="Pouring water" aria-label="Two robot hands lift a bottle and cup, then pour water into the cup at 3× speed."></video>
             <img hidden loading="lazy" src="assets/pridex-method.webp" width="2400" height="1333" data-name="Figure 2 · Method" alt="PriDex extracts motion from video, refines it in simulation, then trains a vision policy for the real robot.">
@@ -133,11 +134,6 @@
             <img hidden loading="lazy" src="assets/pridex-overview.webp" width="2400" height="660" data-name="Figure 1 · Overview" alt="From hand and object trajectories in human videos to two-handed manipulation on a physical robot.">
             <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
           </a>
-          <div class="transport" hidden>
-            <button class="toggle" type="button" aria-label="Play slideshow"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
-            <div class="dots" role="group" aria-label="Select a video or figure"></div>
-            <button class="enlarge" type="button" aria-label="Expand current video or figure" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-          </div>
         </div>
         <div>
           <h3 id="pridex-title"><a href="https://arxiv.org/abs/2611.21908">From Human Videos to Bimanual Dexterous Manipulation Data: <span>Confidence-Guided</span> RL Refinement of Video Priors</a></h3>
@@ -154,30 +150,46 @@
       </article>
 
       <article class="project" id="synergy" data-topic="journal" aria-labelledby="synergy-title">
-        <p class="finding"><strong>14.9%</strong> maximum energy savings over the PPO baseline</p>
+        <div class="showcase" data-label="Muscle synergies" data-interval="6400" data-credit="Han et al. · IEEE TBME · © 2026 IEEE" role="group" aria-label="Muscle synergy study figures">
+          <a class="visual" href="assets/tbme-strokes.webp" data-dialog="demo" aria-label="View the four simulated badminton strokes">
+            <img loading="lazy" src="assets/tbme-strokes.webp" width="2440" height="1100" data-name="Figure 7 · Learned strokes" alt="Four rows of simulated forehand and backhand net slices, with inward and outward racket motions.">
+            <img hidden loading="lazy" src="assets/tbme-method.webp" width="2395" height="1045" data-name="Figure 2 · Synergy-guided control" alt="The reinforcement learning policy combines muscle synergies and residual control to track an expert stroke.">
+            <img hidden loading="lazy" src="assets/tbme-sensors.webp" width="1488" height="1098" data-name="Figure 5 · Sensor placement" alt="Placement of muscle activity sensors and motion capture markers on the racket arm.">
+            <img hidden loading="lazy" src="assets/tbme-trajectories.webp" width="2525" height="1530" data-name="Figure 8 · Joint trajectories" alt="Expert and simulated joint angle curves for seven degrees of freedom across four net shots.">
+          </a>
+        </div>
         <div>
           <h3 id="synergy-title"><a href="https://doi.org/10.1109/TBME.2026.3651379">Muscle Synergy-Guided Reinforcement Learning for Embodied Musculoskeletal Motion Skill Learning</a></h3>
           <p class="authors">Lijun&nbsp;Han, Long&nbsp;Cheng, Muyuan&nbsp;Ma, <strong>Feiyang&nbsp;Yang</strong>, Houcheng&nbsp;Li</p>
           <p class="venue">IEEE TBME 2026</p>
-          <p>We use patterns of muscle coordination to guide reinforcement learning. A musculoskeletal model learns four badminton net shots and a forehand high serve.</p>
+          <p>We used muscle coordination patterns to teach a simulated arm four badminton net shots. It tracked expert movement while using up to 14.9% less energy than the PPO baseline.</p>
           <div class="links">
             <a href="https://doi.org/10.1109/TBME.2026.3651379"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
-            <a href="https://pubmed.ncbi.nlm.nih.gov/41525621/" data-dialog="synergy-detail"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Overview</a>
+            <a href="assets/tbme-method.webp" data-dialog="demo" data-figure="1"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Method</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41525621/" data-dialog="synergy-detail"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>Overview</a>
             <a href="https://api.crossref.org/works/10.1109/TBME.2026.3651379/transform/application/x-bibtex" data-dialog="synergy-cite"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
           </div>
         </div>
       </article>
 
       <article class="project" id="backhand" data-topic="conference" aria-labelledby="backhand-title">
-        <p class="finding"><strong>99.46%</strong> classification accuracy across four backhand strokes</p>
+        <div class="showcase" data-label="Tactile glove" data-interval="7600" data-credit="Tian et al. · IEEE EMBC · © 2025 IEEE" role="group" aria-label="Badminton backhand study figures">
+          <a class="visual" href="assets/embc-glove.webp" data-dialog="demo" aria-label="View the tactile glove and sensor layout">
+            <img loading="lazy" src="assets/embc-glove.webp" width="1701" height="1057" data-name="Figure 2 · Tactile glove" alt="The glove alongside a diagram locating its 48 pressure sensors on the palm and fingers.">
+            <img hidden loading="lazy" src="assets/embc-shots.webp" width="1235" height="1670" data-name="Figure 1 · Backhand strokes" alt="A player performs active and passive backhands, hitting straight and cross-court shots.">
+            <img hidden loading="lazy" src="assets/embc-network.webp" width="1992" height="840" data-name="Figure 3 · Stroke classifier" alt="A convolutional network processes pressure signals over time to classify the four strokes.">
+            <img hidden loading="lazy" src="assets/embc-contributions.webp" width="1225" height="1415" data-name="Figure 4 · Finger contributions" alt="Four color-coded hand diagrams rank how much each finger contributes to each stroke.">
+          </a>
+        </div>
         <div>
           <h3 id="backhand-title"><a href="https://doi.org/10.1109/EMBC58623.2025.11254328">Preliminary study on the badminton backhand skill analysis based on the tactile glove</a></h3>
           <p class="authors">Haoyang&nbsp;Tian, Yuan&nbsp;Gao, <strong>Feiyang&nbsp;Yang</strong>, Zhengwei&nbsp;Li, Long&nbsp;Cheng</p>
           <p class="venue">IEEE EMBC 2025</p>
-          <p>We recorded how four skilled badminton players grip a racket. Pressure signals from a tactile glove distinguish four backhand strokes and reveal how each finger contributes.</p>
+          <p>A glove with 48 pressure sensors recorded how four players gripped a racket. We used those signals to distinguish four backhand strokes and measure each finger’s contribution.</p>
           <div class="links">
             <a href="https://doi.org/10.1109/EMBC58623.2025.11254328"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
-            <a href="https://pubmed.ncbi.nlm.nih.gov/41336695/" data-dialog="backhand-detail"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Overview</a>
+            <a href="assets/embc-network.webp" data-dialog="demo" data-figure="2"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Method</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41336695/" data-dialog="backhand-detail"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>Overview</a>
             <a href="https://api.crossref.org/works/10.1109/EMBC58623.2025.11254328/transform/application/x-bibtex" data-dialog="backhand-cite"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
           </div>
         </div>
@@ -198,12 +210,21 @@
     <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
   </footer>
 
+  <template id="gallery-controls">
+    <div class="transport">
+      <button class="toggle" type="button" aria-label="Play slideshow"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+      <div class="dots" role="group" aria-label="Select a video or figure"></div>
+      <button class="enlarge" type="button" aria-label="Expand current video or figure" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+    </div>
+  </template>
+
   <dialog id="demo" aria-labelledby="demo-title">
     <form method="dialog">
       <h2 id="demo-title">PriDex</h2>
       <button class="icon-button" aria-label="Close gallery"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </form>
     <div class="expanded"></div>
+    <p class="figure-credit"></p>
     <div class="gallery-bar">
       <a href="https://yanghong-liu.github.io/pridex.html#task-demos" class="source-link" target="_blank" rel="noopener"><span>Project</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       <button type="button" class="icon-button previous" aria-label="Previous video or figure"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
@@ -235,6 +256,7 @@
       <button class="icon-button" aria-label="Close overview"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </form>
     <p>Controlling every muscle independently makes it difficult to learn a new movement. We combined a controller that activates muscles in groups with a second controller that adjusts individual signals.</p>
+    <p>We tested the model on inward and outward net slices with both the forehand and backhand, then on a longer forehand high serve.</p>
     <p>In the four net-shot tasks, the model tracked expert movement with an average root mean square error below 0.015 radians. It used up to 14.9% less energy than the baseline trained with proximal policy optimization (PPO).</p>
     <a href="https://doi.org/10.1109/TBME.2026.3651379">IEEE Transactions on Biomedical Engineering, 2026 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </dialog>
@@ -244,8 +266,9 @@
       <h2 id="backhand-heading">Reading a backhand through grip pressure</h2>
       <button class="icon-button" aria-label="Close overview"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </form>
-    <p>Four high-level players wore a tactile glove while performing four different backhand strokes. A neural network classified the strokes with 99.46% overall accuracy on the study dataset.</p>
+    <p>Four players each performed 40 repetitions of four backhand strokes. Section III-C reports 99.46% overall classification accuracy on the test set.</p>
     <p>We also examined how much each finger contributed. For the active straight shot, the thumb contributed most, followed by the index finger.</p>
+    <a href="https://github.com/haoyangtian/Preliminary-study-on-the-badminton-backhand-skill-analysis-based-on-the-tactile-glove">Tactile data shared by Haoyang Tian <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     <a href="https://doi.org/10.1109/EMBC58623.2025.11254328">IEEE EMBC, 2025 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </dialog>
 

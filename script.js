@@ -224,137 +224,168 @@ for (const link of document.querySelectorAll('.bio a')) {
     if (document.querySelector(link.hash).hidden) filterProjects('all');
   });
 }
-window.addEventListener('hashchange', () => {
+function revealProject() {
+  // Honor both old bookmarks and links followed while the page is open.
+  if (location.hash === '#capc') return location.replace('#cpac');
   const project = projects.find(item => '#' + item.id === location.hash);
   if (project?.hidden) {
     filterProjects('all');
     project.scrollIntoView();
   }
-});
+}
+window.addEventListener('hashchange', revealProject);
+revealProject();
 
-// The inline preview and the enlarged viewer share the same ordered media.
-const showcase = document.querySelector('.showcase');
-const preview = showcase.querySelector('.demo-link');
-const slides = [...preview.querySelectorAll('[data-name]')];
-const playBadge = preview.querySelector('.play');
-const toggle = showcase.querySelector('.toggle');
+// Each article keeps its own playback position. Only the full-size dialog is shared.
 const gallery = document.getElementById('demo');
 const expanded = gallery.querySelector('.expanded');
 const sourceLink = gallery.querySelector('.source-link');
-let slide = 0;
-let inView = false;
-let playing = !reducedMotion.matches && !navigator.connection?.saveData;
-let slideTimer;
+const controls = document.getElementById('gallery-controls');
+const previews = new Map();
+let currentGallery;
 
-function updatePlayback() {
-  clearTimeout(slideTimer);
-  const item = slides[slide];
-  const active = playing && inView && !document.hidden && !document.querySelector('dialog[open]');
-  toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-  toggle.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
-  playBadge.hidden = playing || item.tagName !== 'VIDEO';
-  if (!active) {
-    item.pause?.();
-    return;
+function createPreview(showcase) {
+  showcase.append(controls.content.cloneNode(true));
+  const preview = showcase.querySelector('.visual');
+  const slides = [...preview.querySelectorAll('[data-name]')];
+  const playBadge = preview.querySelector('.play');
+  const toggle = showcase.querySelector('.toggle');
+  const label = showcase.dataset.label;
+  let slide = 0;
+  let inView = false;
+  let playing = !reducedMotion.matches && !navigator.connection?.saveData;
+  let slideTimer;
+
+  function updatePlayback() {
+    clearTimeout(slideTimer);
+    const item = slides[slide];
+    const active = playing && inView && !document.hidden && !document.querySelector('dialog[open]');
+    toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    toggle.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
+    if (playBadge) playBadge.hidden = playing || item.tagName !== 'VIDEO';
+    if (!active) {
+      item.pause?.();
+      return;
+    }
+    const next = slides[(slide + 1) % slides.length];
+    if (next.tagName === 'IMG') next.loading = 'eager';
+    if (item.tagName === 'VIDEO') {
+      // Let the actual end of each clip trigger its transition, even on slow connections.
+      item.play().catch(error => {
+        if (error.name === 'AbortError' || item !== slides[slide]) return;
+        playing = false;
+        updatePlayback();
+      });
+    } else {
+      // Stagger picture-only rows to avoid simultaneous transitions.
+      slideTimer = setTimeout(() => selectSlide(slide + 1), Number(showcase.dataset.interval) || 5200);
+    }
   }
-  if (item.tagName === 'VIDEO') {
-    // Wait for the clip's actual end, including any time spent buffering.
-    item.play().catch(error => {
-      if (error.name === 'AbortError' || item !== slides[slide]) return;
+
+  function selectSlide(index = slide) {
+    const old = slides[slide];
+    old.pause?.();
+    slide = (index + slides.length) % slides.length;
+    const item = slides[slide];
+    if (old !== item && item.tagName === 'VIDEO') item.currentTime = 0;
+    slides.forEach((media, i) => {
+      media.hidden = i !== slide;
+      dots[i].setAttribute('aria-pressed', i === slide);
+    });
+    preview.href = item.src;
+    preview.setAttribute('aria-label', 'Expand ' + label + ' · ' + item.dataset.name);
+    updatePlayback();
+    if (gallery.open && currentGallery?.showcase === showcase) {
+      showExpanded(item, showcase.dataset, slide, slides.length);
+    }
+  }
+
+  const dots = slides.map((item, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = item.dataset.name;
+    button.setAttribute('aria-label', 'Show ' + item.dataset.name);
+    button.addEventListener('click', () => selectSlide(index));
+    showcase.querySelector('.dots').append(button);
+    item.addEventListener('ended', () => {
+      if (item === slides[slide] && playing && !gallery.open) selectSlide(slide + 1);
+    });
+    return button;
+  });
+
+  toggle.addEventListener('click', () => {
+    playing = !playing;
+    updatePlayback();
+  });
+  showcase.querySelector('.enlarge').addEventListener('click', () => preview.click());
+  selectSlide();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .45;
+      updatePlayback();
+    }, { threshold: .45 }).observe(preview);
+  } else {
+    inView = true;
+    updatePlayback();
+  }
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
       playing = false;
       updatePlayback();
-    });
-    const next = slides[slide + 1];
-    if (next?.tagName === 'IMG') next.loading = 'eager';
-  } else {
-    slideTimer = setTimeout(() => selectSlide(slide + 1), 5200);
-  }
-}
-
-function selectSlide(index) {
-  const old = slides[slide];
-  old.pause?.();
-  slide = (index + slides.length) % slides.length;
-  const item = slides[slide];
-  if (old !== item && item.tagName === 'VIDEO') item.currentTime = 0;
-  slides.forEach((media, i) => {
-    media.hidden = i !== slide;
-    dots[i].setAttribute('aria-pressed', i === slide);
+    }
   });
-  preview.href = item.src;
-  preview.setAttribute('aria-label', 'Expand PriDex · ' + item.dataset.name);
-  updatePlayback();
-  if (gallery.open) showExpanded();
-}
 
-const dots = slides.map((item, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.title = item.dataset.name;
-  button.setAttribute('aria-label', 'Show ' + item.dataset.name);
-  button.addEventListener('click', () => selectSlide(index));
-  showcase.querySelector('.dots').append(button);
-  item.addEventListener('ended', () => {
-    if (item === slides[slide] && playing && !gallery.open) selectSlide(slide + 1);
+  // A horizontal swipe chooses a slide. A tap opens the larger view.
+  let swipe;
+  preview.addEventListener('pointerdown', event => {
+    if (event.button || !event.isPrimary) return;
+    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    preview.setPointerCapture(event.pointerId);
   });
-  return button;
-});
-toggle.addEventListener('click', () => {
-  playing = !playing;
-  updatePlayback();
-});
-showcase.querySelector('.enlarge').addEventListener('click', () => preview.click());
-showcase.querySelector('.transport').hidden = false;
-selectSlide(0);
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    inView = entry.intersectionRatio >= .45;
-    updatePlayback();
-  }, { threshold: .45 }).observe(preview);
-} else {
-  inView = true;
-  updatePlayback();
-}
-document.addEventListener('visibilitychange', updatePlayback);
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) {
-    playing = false;
-    updatePlayback();
-  }
-});
-
-// A horizontal swipe chooses a slide. A tap still opens the larger view.
-let swipe;
-preview.addEventListener('pointerdown', event => {
-  if (event.button || !event.isPrimary) return;
-  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  preview.setPointerCapture(event.pointerId);
-});
-preview.addEventListener('pointercancel', () => { swipe = null; });
-preview.addEventListener('pointerup', event => {
-  if (event.pointerId !== swipe?.id) return;
-  const dx = event.clientX - swipe.x;
-  const dy = event.clientY - swipe.y;
-  if (Math.abs(dx) < Math.max(32, Math.abs(dy) * 1.3)) return;
-  swipe.moved = true;
-  selectSlide(slide + (dx < 0 ? 1 : -1));
-});
-preview.addEventListener('click', event => {
-  if (event.detail && swipe?.moved) {
+  preview.addEventListener('pointercancel', () => { swipe = null; });
+  preview.addEventListener('pointerup', event => {
+    if (event.pointerId !== swipe?.id) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    if (Math.abs(dx) < Math.max(32, Math.abs(dy) * 1.3)) return;
+    swipe.moved = true;
+    selectSlide(slide + (dx < 0 ? 1 : -1));
+  });
+  preview.addEventListener('click', event => {
+    if (event.detail && swipe?.moved) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+    swipe = null;
+  });
+  showcase.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    event.stopImmediatePropagation();
-  }
-  swipe = null;
-});
+    selectSlide(slide + (event.key === 'ArrowRight' ? 1 : -1));
+    if (event.target.closest('.dots')) dots[slide].focus();
+  });
 
-// Browsing enlarged figures stays manual so that a diagram never disappears
-// while someone is reading it. Use the unscaled image to zoom around a point.
-function showExpanded() {
-  const item = slides[slide].cloneNode();
+  return { showcase, updatePlayback, selectSlide, step: direction => selectSlide(slide + direction) };
+}
+
+for (const showcase of document.querySelectorAll('.showcase')) {
+  previews.set(showcase.closest('article'), createPreview(showcase));
+}
+function syncPlayback() {
+  for (const preview of previews.values()) preview.updatePlayback();
+}
+document.addEventListener('visibilitychange', syncPlayback);
+
+// The viewer stays on the chosen figure while someone is reading or zooming.
+function showExpanded(media, paper, index, count) {
+  const item = media.cloneNode();
   const isVideo = item.tagName === 'VIDEO';
-  document.getElementById('demo-title').textContent = 'PriDex · ' + item.dataset.name;
-  gallery.querySelector('.counter').textContent = (slide + 1) + ' / ' + slides.length;
+  const title = isVideo ? paper.label + ' · ' + item.dataset.name : item.dataset.name.replace('Figure ', 'Figure\u00a0');
+  document.getElementById('demo-title').textContent = title;
+  gallery.querySelector('.counter').textContent = (index + 1) + ' / ' + count;
+  gallery.querySelector('.figure-credit').textContent = isVideo ? '' : paper.credit;
   expanded.querySelector('video')?.pause();
+  expanded.classList.toggle('portrait', !isVideo && item.height > item.width);
   if (isVideo) {
     item.controls = true;
     item.muted = true;
@@ -367,6 +398,7 @@ function showExpanded() {
     zoom.type = 'button';
     zoom.setAttribute('aria-label', 'Zoom figure');
     zoom.setAttribute('aria-pressed', false);
+    zoom.style.setProperty('--max-zoom', item.width + 'px');
     item.loading = 'eager';
     zoom.append(item);
     expanded.replaceChildren(zoom);
@@ -383,19 +415,17 @@ function showExpanded() {
   }
   expanded.scrollTo(0, 0);
 }
-gallery.querySelector('.previous').addEventListener('click', () => selectSlide(slide - 1));
-gallery.querySelector('.next').addEventListener('click', () => selectSlide(slide + 1));
-for (const container of [showcase, gallery]) {
-  container.addEventListener('keydown', event => {
-    if (event.target.matches('video, .expanded [aria-pressed=true]')) return;
-    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    selectSlide(slide + (event.key === 'ArrowRight' ? 1 : -1));
-    if (event.target.closest('.dots')) dots[slide].focus();
-  });
-}
+gallery.querySelector('.previous').addEventListener('click', () => currentGallery.step(-1));
+gallery.querySelector('.next').addEventListener('click', () => currentGallery.step(1));
+gallery.addEventListener('keydown', event => {
+  if (event.target.matches('video, .expanded [aria-pressed=true]')) return;
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  currentGallery.step(event.key === 'ArrowRight' ? 1 : -1);
+});
 gallery.addEventListener('close', () => {
   if (gallery.open) return;
+  currentGallery = null;
   expanded.querySelector('video')?.pause();
   expanded.replaceChildren();
 });
@@ -412,12 +442,15 @@ for (const link of document.querySelectorAll('[data-dialog]')) {
     dialog.showModal();
     dialog.scrollTop = 0;
     window.scrollTo({ top, behavior: 'instant' });
-    if (dialog === gallery) selectSlide(Number(link.dataset.figure ?? slide));
-    else updatePlayback();
+    if (dialog === gallery) {
+      currentGallery = previews.get(link.closest('article'));
+      currentGallery.selectSlide(link.hasAttribute('data-figure') ? Number(link.dataset.figure) : undefined);
+    }
+    syncPlayback();
   });
 }
 for (const dialog of document.querySelectorAll('dialog')) {
-  dialog.addEventListener('close', updatePlayback);
+  dialog.addEventListener('close', syncPlayback);
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
