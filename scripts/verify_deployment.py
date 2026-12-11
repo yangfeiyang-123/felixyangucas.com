@@ -9,9 +9,10 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = (ROOT / 'CNAME').read_text().strip()
 COMMIT = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-FILES = ['index.html', 'styles.css', 'script.js', 'assets/interaction.svg',
-         'assets/pridex.svg', 'assets/motion.svg', 'assets/tactile.svg',
-         'assets/harbor.png', 'assets/favicon.svg']
+FILES = ['index.html', 'styles.css', 'script.js'] + sorted(
+    path.relative_to(ROOT).as_posix() for path in (ROOT / 'assets').rglob('*')
+    if path.is_file() and path.suffix in {'.svg', '.png', '.webp', '.mp4', '.woff2'}
+)
 
 
 def verify(scheme):

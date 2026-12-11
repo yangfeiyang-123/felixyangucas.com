@@ -3,117 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Feiyang Yang · Robotics & Embodied Intelligence</title>
+  <meta name="color-scheme" content="light dark">
+  <title>Feiyang Yang · Robotics &amp; Embodied Intelligence</title>
   <meta name="description" content="Feiyang Yang (Felix). Research in contact-rich robotic manipulation, tactile learning, reinforcement learning, and human-inspired motion.">
   <link rel="canonical" href="https://felixyangucas.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Feiyang Yang · Robotics & Embodied Intelligence">
+  <meta property="og:title" content="Feiyang Yang · Robotics &amp; Embodied Intelligence">
   <meta property="og:description" content="Learning to interact with the physical world. Research projects in manipulation, touch, and human-inspired motion.">
   <meta property="og:url" content="https://felixyangucas.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Apply the saved theme before the first paint, even on a slow connection.
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#software">Software</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
+    </symbol>
+    <symbol id="scholar" viewBox="0 0 24 24">
+      <path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.18c0 .32.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="paper" viewBox="0 0 24 24">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+    </symbol>
+    <symbol id="cite" viewBox="0 0 24 24">
+      <path d="M9 3C3 3 9 12 2 12c7 0 1 9 7 9M15 3c6 0 0 9 7 9-7 0-1 9-7 9"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="14" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="wrap bar">
+      <a href="#top" class="mark" aria-label="Feiyang Yang, back to top">
+        <svg viewBox="0 0 48 40" fill="currentColor" aria-hidden="true">
+          <path d="M8 5h18l-2 6H13l-1.6 5H21l-2 6H9.5L6 33H0zM27 5h7l2 10L44 5h4v3L37 22l-3.5 11h-7l3.7-12z"/>
+        </svg>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#software">Software</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-button theme" type="button" aria-label="Dark mode" hidden>
+        <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.8A9 9 0 0 1 10.2 3.1a9 9 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
+      </button>
+    </div>
   </header>
+
   <main id="main" class="wrap">
     <section class="about" id="about" aria-labelledby="hero-title">
-      <h1 id="hero-title">Feiyang Yang <span class="alias">(Felix)</span></h1>
-      <p class="byline">Robotics &amp; embodied intelligence</p>
+      <div class="intro">
+        <h1 id="hero-title">Feiyang Yang <span class="alias">(Felix)</span></h1>
+        <p class="byline">Robotics &amp; Embodied Intelligence</p>
+      </div>
+      <div class="hand" aria-hidden="true">
+        <img src="assets/hand.webp" width="1254" height="1254" alt="A mechanical hand reaching for a blue wireframe cube" fetchpriority="high">
+        <div class="cube"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
       <div class="bio">
-        <p>I study how robots can learn dexterous manipulation and human-inspired movement, connecting perception, touch, and action.</p>
-        <p>My research interests lie at the intersection of <strong>robot learning and physical interaction</strong>. I’m interested in policies that use visual and tactile feedback to handle contact, and learn from human priors without being limited to imitation.</p>
-        <p>My current work spans contact-rich dual-arm manipulation, tactile-enhanced vision-language-action policies, reinforcement learning and post-training, and musculoskeletal badminton. I also build tools that make remote robotics research easier.</p>
+        <p>I study how robots learn to interact with the physical world. My work focuses on <a href="#pridex">dexterous manipulation</a>, <a href="#tactile-learning">tactile perception</a>, and <a href="#musclemimic">human-inspired motion</a>.</p>
+        <p>I use reinforcement learning to help robots build on human demonstrations. My current projects range from pouring water with two hands to hitting a badminton forehand clear.</p>
       </div>
       <div class="profile-links" aria-label="Profile links">
-        <a href="mailto:feiyang.yang0627@gmail.com">Email</a>
-        <span aria-hidden="true">/</span>
-        <a href="https://github.com/yangfeiyang-123">GitHub</a>
+        <a href="mailto:feiyang.yang0627@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
+        <a href="https://scholar.google.com/scholar?q=author%3A%22Feiyang+Yang%22+%22From+Human+Videos+to+Bimanual+Dexterous+Manipulation+Data%22" aria-label="Google Scholar search for Feiyang Yang’s PriDex paper"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+        <a href="https://github.com/yangfeiyang-123"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
       </div>
     </section>
 
-    <section class="section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research</h2>
-      <p class="section-description">Selected projects and ongoing investigations.</p>
-      <div class="project-list">
-        <article class="project" id="pridex" aria-labelledby="pridex-title">
-          <figure class="project-visual">
-            <img src="assets/pridex.svg" alt="Method schematic: human-hand priors inform a dual-arm policy, refined through confidence-adaptive reinforcement learning." width="540" height="330">
-            <figcaption>Method schematic</figcaption>
-          </figure>
-          <div class="project-copy">
-            <h3 id="pridex-title">PriDex</h3>
-            <p class="project-subtitle">Human priors for dexterous interaction</p>
-            <p>Exploring dual-arm contact-rich manipulation with human-hand priors and confidence-adaptive reinforcement learning fine-tuning. Tasks include pouring, wiping a plate, unscrewing a cap, and sweeping.</p>
-            <p class="project-meta">Research in progress · Dual-arm manipulation · RL fine-tuning</p>
-          </div>
-        </article>
-        <article class="project" id="musclemimic" aria-labelledby="musclemimic-title">
-          <figure class="project-visual">
-            <img src="assets/motion.svg" alt="Conceptual motion sequence of a badminton swing, with a video to SMPL to retargeting pipeline." width="540" height="310" loading="lazy">
-            <figcaption>Motion pipeline schematic</figcaption>
-          </figure>
-          <div class="project-copy">
-            <h3 id="musclemimic-title">MuscleMimic</h3>
-            <p class="project-subtitle">From human motion to badminton skills</p>
-            <p>Musculoskeletal badminton research connecting video-based motion reconstruction, retargeting, tracking, and policy distillation with multi-shuttle reinforcement learning and adaptive hitting.</p>
-            <p class="detail">Current focus: the forehand clear. Transfer to full-court humanoid badminton is an ongoing goal.</p>
-            <p class="project-meta">Motion imitation · Reinforcement learning</p>
-          </div>
-        </article>
-        <article class="project" id="tactile-learning" aria-labelledby="tactile-title">
-          <figure class="project-visual">
-            <img src="assets/tactile.svg" alt="Conceptual illustration connecting vision, touch, and action in robot learning." width="540" height="310" loading="lazy">
-            <figcaption>Conceptual illustration</figcaption>
-          </figure>
-          <div class="project-copy">
-            <h3 id="tactile-title">Learning through touch</h3>
-            <p class="project-subtitle">Connecting perception and physical interaction</p>
-            <p>I’m interested in tactile-enhanced vision-language-action policies for contact-rich robotic manipulation, and how reinforcement learning and post-training can improve interaction with the physical world.</p>
-            <p class="project-meta">Research interests · Robot learning · Tactile perception</p>
-          </div>
-        </article>
-        <article class="project project-text" id="g1" aria-labelledby="g1-title">
-          <p class="project-kind">Research infrastructure</p>
-          <div class="project-copy">
-            <h3 id="g1-title"><a href="https://github.com/yangfeiyang-123/ME139_Project">Video → SMPL → Unitree G1</a></h3>
-            <p>A motion-retargeting pipeline using WHAM, SMPL reconstruction, and joint-limited inverse kinematics, with synchronized previews and Isaac Lab tracking tools.</p>
-            <p class="detail">The public repository validates the pipeline; its smoke tests do not demonstrate a learned badminton skill.</p>
-            <div class="project-links"><a href="https://github.com/yangfeiyang-123/ME139_Project">Code</a></div>
-          </div>
-        </article>
+    <section id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">Research</h2>
+        <div class="filters" role="group" aria-label="Filter research by topic" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="manipulation" aria-pressed="false">Manipulation</button>
+          <button type="button" data-filter="motion" aria-pressed="false">Motion</button>
+        </div>
+        <span class="sr-only" id="result-count" role="status"></span>
       </div>
+
+      <article class="project" id="pridex" data-topic="manipulation" aria-labelledby="pridex-title">
+        <a class="visual demo-link" href="assets/pridex.mp4" data-dialog="demo" aria-label="Play the PriDex pouring demo at 3× speed">
+          <img src="assets/pridex.webp" width="960" height="540" alt="A two-armed robot pours water from a bottle into a blue cup">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8q0-1.5 1.4-.7l12 7.2q1.2.7 0 1.4l-12 7.2q-1.4.8-1.4-.7Z"/></svg></span>
+        </a>
+        <div>
+          <h3 id="pridex-title"><a href="https://arxiv.org/abs/2611.21908">From Human Videos to Bimanual Dexterous Manipulation Data: <span>Confidence-Guided</span> RL Refinement of Video Priors</a></h3>
+          <p class="authors">Yanghong&nbsp;Liu, Yang&nbsp;Chen, Kailang&nbsp;Xu, Bang&nbsp;Du, <strong>Feiyang&nbsp;Yang</strong>, Jiawei&nbsp;Xia, Zhengtao&nbsp;Yao, Yubiao&nbsp;Zhang, Masayoshi&nbsp;Tomizuka, Ruihai&nbsp;Wu, Wei&nbsp;Zhan</p>
+          <p class="venue"><em>arXiv</em>, 2026</p>
+          <p>PriDex turns human videos into robot demonstrations. When an object is hard to track, it gives more weight to the motion of the person’s wrists.</p>
+          <div class="links">
+            <a href="https://arxiv.org/pdf/2611.21908"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+            <a href="https://yanghong-liu.github.io/pridex.html"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Project</a>
+            <a href="https://arxiv.org/bibtex/2611.21908" data-dialog="citation"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
+          </div>
+        </div>
+      </article>
+      <article class="project" id="musclemimic" data-topic="motion" aria-labelledby="musclemimic-title">
+        <div class="visual">
+          <img src="assets/research.webp" width="971" height="1619" loading="lazy" alt="Concept illustration of three stages of an overhead badminton stroke">
+        </div>
+        <div>
+          <h3 id="musclemimic-title">MuscleMimic: Learning Badminton Skills from Human Motion</h3>
+          <p class="venue">Ongoing research</p>
+          <p>I reconstruct badminton swings from video and transfer them to a musculoskeletal model. Starting with the forehand clear, I’m exploring how motion tracking, policy distillation, and reinforcement learning can help the model adapt to incoming shuttles.</p>
+          <div class="links">
+            <a href="https://github.com/yangfeiyang-123/badminton_racket_court_shuttlecock"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Simulation code</a>
+          </div>
+        </div>
+      </article>
+      <article class="project" id="tactile-learning" data-topic="manipulation" aria-labelledby="tactile-title">
+        <div class="visual">
+          <img src="assets/research.webp" width="971" height="1619" loading="lazy" alt="Concept illustration of contact pressure under a robotic fingertip">
+        </div>
+        <div>
+          <h3 id="tactile-title">Learning Through Touch</h3>
+          <p class="venue">Research interests</p>
+          <p>When a hand blocks the camera’s view, what can touch tell a robot about its grip? I’m interested in how vision-language-action policies can use tactile feedback during contact, and how reinforcement learning can refine those responses after training.</p>
+        </div>
+      </article>
+      <article class="project" id="g1" data-topic="motion" aria-labelledby="g1-title">
+        <div class="visual">
+          <img src="assets/research.webp" width="971" height="1619" loading="lazy" alt="Concept illustration of a human walking pose transferred to a humanoid robot">
+        </div>
+        <div>
+          <h3 id="g1-title">Video → SMPL → Unitree G1</h3>
+          <p class="venue">Research infrastructure</p>
+          <p>This pipeline reconstructs human motion from video with WHAM, fits a fixed-shape SMPL body, and maps the motion to the Unitree G1. Synchronized previews let me check the robot’s motion against the human reference before training.</p>
+          <div class="links">
+            <a href="https://github.com/yangfeiyang-123/humanoide_to_msk"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Retargeting code</a>
+          </div>
+        </div>
+      </article>
+      <p class="caption">Images for MuscleMimic, Learning Through Touch, and Unitree G1 are conceptual illustrations.</p>
     </section>
 
-    <section class="section" id="software" aria-labelledby="software-title">
-      <h2 id="software-title">Software</h2>
-      <article class="project software-project" aria-labelledby="harbor-title">
-        <div class="software-icon"><img src="assets/harbor.png" width="80" height="80" alt="Harbor application icon" loading="lazy"></div>
-        <div class="project-copy">
+    <section id="software" aria-labelledby="software-title">
+      <div class="section-heading"><h2 id="software-title">Software</h2></div>
+      <article class="project software" aria-labelledby="harbor-title">
+        <img src="assets/harbor.png" width="88" height="88" alt="Harbor app icon" loading="lazy">
+        <div>
           <h3 id="harbor-title"><a href="https://github.com/yangfeiyang-123/Harbor">Harbor</a></h3>
-          <p class="project-subtitle">A calmer workspace for remote machines</p>
-          <p>A native Mac app bringing SSH terminals, remote files, a code editor, and simulation viewers into one workspace. Built for the everyday work around research.</p>
-          <p class="project-meta">Open-source · macOS</p>
-          <div class="project-links"><a href="https://github.com/yangfeiyang-123/Harbor">Code</a><a href="https://github.com/yangfeiyang-123/Harbor/releases/latest">Releases</a></div>
+          <p>I built Harbor to work on remote robotics experiments from my Mac. It brings SSH terminals, remote files, a code editor, and simulation viewers into one native macOS app.</p>
+          <div class="links">
+            <a href="https://github.com/yangfeiyang-123/Harbor"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Code</a>
+            <a href="https://github.com/yangfeiyang-123/Harbor/releases/latest"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Releases</a>
+          </div>
         </div>
       </article>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p>Interested in robot learning, tactile manipulation, or human-inspired movement? I’d love to exchange ideas.</p>
-      <a class="contact-email" href="mailto:feiyang.yang0627@gmail.com">feiyang.yang0627@gmail.com</a>
+      <p>I’d love to exchange ideas about robot learning, tactile manipulation, or human-inspired movement.</p>
+      <div class="email">
+        <a href="mailto:feiyang.yang0627@gmail.com">feiyang.yang0627@gmail.com</a>
+        <button type="button" class="icon-button" data-copy=".email a" aria-label="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+      </div>
     </section>
   </main>
-  <footer class="footer wrap"><p>© 2026 Feiyang Yang</p><a href="#top">Back to top ↑</a></footer>
+  <footer class="footer wrap">
+    <p>© 2026 Feiyang Yang</p>
+    <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+
+  <dialog id="demo" aria-labelledby="demo-title">
+    <form method="dialog">
+      <h2 id="demo-title">PriDex · Pouring water</h2>
+      <button class="icon-button" aria-label="Close video"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <video controls muted playsinline preload="none" src="assets/pridex.mp4" poster="assets/pridex.webp" aria-label="Two robotic hands lift a bottle and cup, then pour water into the cup at three times real speed.">
+      <a href="assets/pridex.mp4">Watch the demonstration</a>
+    </video>
+    <p>Real robot, 3× speed · <a href="https://yanghong-liu.github.io/pridex.html#task-demos">More demos by Yanghong Liu and the PriDex team</a></p>
+  </dialog>
+
+  <dialog id="citation" aria-labelledby="citation-title">
+    <form method="dialog">
+      <h2 id="citation-title">Cite PriDex</h2>
+      <button class="icon-button" aria-label="Close citation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <pre><code>@misc{liu2026humanvideosbimanualdexterous,
+  title={From Human Videos to Bimanual Dexterous Manipulation Data: Confidence-Guided RL Refinement of Video Priors},
+  author={Yanghong Liu and Yang Chen and Kailang Xu and Bang Du and Feiyang Yang and Jiawei Xia and Zhengtao Yao and Yubiao Zhang and Masayoshi Tomizuka and Ruihai Wu and Wei Zhan},
+  year={2026},
+  eprint={2611.21908},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.21908}
+}</code></pre>
+    <button type="button" data-copy="#citation code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+  </dialog>
+  <div class="toast" role="status"></div>
 </body>
 </html>
