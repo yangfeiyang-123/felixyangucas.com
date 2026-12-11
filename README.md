@@ -17,38 +17,54 @@ Edit the English content in `index.html`, layout in `styles.css`, and behavior i
 
 ## Interaction and accessibility
 
-The introductory links open the relevant research rows, including when a
-filter has hidden one of them. The navigation, all research entries, paper,
-video and BibTeX links work without JavaScript. With JavaScript, the video
-and citation use native dialogs with keyboard dismissal. The video only
-plays on request. The page follows the system color scheme until the reader
-makes a local theme choice. Reduced motion disables animated transitions,
-scrolling and the cube rotation. No analytics or third-party embeds are used.
+The introductory links reveal the relevant publication even if it was
+filtered out. Both navigation and publication filters have a sliding glass
+indicator inspired by [Liquid Glass UI](https://liquidglass.onemorethink.dev/).
+Drag the selected indicator, tap any label or use the keyboard. The
+illustration's cube rotates on drag, click or arrow keys. The system motion
+preference disables automatic movement and animated transitions.
 
-Before deploying, check keyboard navigation, small screens, both themes,
-project filtering, media playback and copying the citation and email address.
+Without JavaScript, the links open the papers, PriDex demo, method and
+citations directly. With scripting enabled, native dialogs show the gallery,
+study overviews and copyable BibTeX. The inline gallery plays muted when it is
+in view. After each video ends, it shows a figure for 5.2 seconds before the
+next clip. Playback pauses outside the viewport, when the tab is hidden or
+while a dialog is open. Reduced motion and data saver default to manual play.
+Swipe or use the dots or arrow keys to choose a slide. Expand it to watch a video with
+native controls or click a figure to zoom. Navigation inside the expanded
+gallery is manual. Theme selection is stored locally. No analytics or
+third-party embeds are used.
+
+Before deploying, check keyboard navigation, touch, both themes, publication
+filters, media playback and copying citations and the email address.
 
 ## Sources and maintenance
 
 - [Feiyang Yang’s Google Scholar profile](https://scholar.google.com/citations?user=Va3lIYUAAAAJ&hl=en)
   is linked alongside Email and GitHub.
 - PriDex title, authors and citation follow [arXiv:2611.21908](https://arxiv.org/abs/2611.21908).
-  The pouring demonstration is from [Yanghong Liu and the PriDex team](https://yanghong-liu.github.io/pridex.html#task-demos).
-  The [public clip](https://yanghong-liu.github.io/assets/pridex-pouring.mp4) is
-  encoded at 960×540 without audio, retaining the original 3× playback speed.
-  The poster is a frame from the same demonstration.
-- MuscleMimic is ongoing work on motion learning. The
-  [public simulation repository](https://github.com/yangfeiyang-123/badminton_racket_court_shuttlecock)
-  covers badminton physics. The [G1 tools](https://github.com/yangfeiyang-123/humanoide_to_msk)
-  cover motion reconstruction and retargeting. Neither entry claims a trained
-  full-court badminton player.
-- The mechanical hand and the other three research thumbnails are generated
-  illustrations. The three thumbnails share `assets/research.webp`, with
-  top, center and bottom crops in CSS. They depict concepts, not results.
-  The earlier SVG diagrams remain available at their original paths.
-- [Harbor](https://github.com/yangfeiyang-123/Harbor) supplies its app icon.
-  See `assets/Harbor-LICENSE.txt`. Inter and Source Serif 4 are self-hosted
-  Latin subsets from Fontsource, with SIL Open Font Licenses in `assets/fonts/`.
+  The real-robot clips are from [Yanghong Liu and the PriDex team](https://yanghong-liu.github.io/pridex.html#task-demos).
+  [Pouring](https://yanghong-liu.github.io/assets/pridex-pouring.mp4),
+  [plate cleaning](https://yanghong-liu.github.io/assets/pridex-cleaning.mp4)
+  and [sweeping](https://yanghong-liu.github.io/assets/pridex-sweeping.mp4)
+  are encoded at 960×540 without audio, retaining the original 3× speed.
+  The posters are frames from those clips.
+- The [PriDex source files](https://arxiv.org/src/2611.21908v1) contain
+  `teaser_v3.pdf`, `Bimanual_Pipeline_Final.pdf` and `Four_Tasks_Compressed.pdf`.
+  The gallery uses these as Figures 1, 2 and 3, rendered using the original
+  PDF crop boxes at 2400 px wide and encoded as WebP. New media should come
+  directly from the respective paper or authors' project.
+- The IEEE papers use the records for [TBME 2026](https://doi.org/10.1109/TBME.2026.3651379)
+  and [EMBC 2025](https://doi.org/10.1109/EMBC58623.2025.11254328).
+  Study summaries and results come from the [TBME abstract](https://pubmed.ncbi.nlm.nih.gov/41525621/)
+  and [EMBC abstract](https://pubmed.ncbi.nlm.nih.gov/41336695/).
+- Feiyang supplied the short title CAPC, first author Xinpan Meng and venue.
+  The link goes to [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/).
+- The existing decorative mechanical hand in the introduction is a generated
+  illustration. No publication uses a generated illustration.
+- The previous Software section is preserved in Git at `3c8d22e`. Its [Harbor](https://github.com/yangfeiyang-123/Harbor)
+  icon and license are still in `assets/`. Inter and Source Serif 4 are hosted
+  locally, with SIL Open Font Licenses in `assets/fonts/`.
 
 ## Deployment
 

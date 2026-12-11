@@ -2,6 +2,128 @@ const root = document.documentElement;
 const theme = document.querySelector('.theme');
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Move a shared lens between unequal-width labels. Native links and buttons
+// keep their usual keyboard and click behavior when no drag takes place.
+function glassTrack(track) {
+  const items = [...track.children];
+  let drag;
+  const selected = () => track.querySelector('[aria-current], [aria-pressed=true]');
+  const position = item => {
+    if (!item || drag) return;
+    track.style.setProperty('--left', item.offsetLeft + 'px');
+    track.style.setProperty('--size', item.offsetWidth + 'px');
+  };
+  function reset() {
+    drag = null;
+    track.classList.remove('dragging');
+    position(selected());
+  }
+  function nearest(x) {
+    const distance = item => Math.abs(item.offsetLeft + item.offsetWidth / 2 - x);
+    return items.reduce((a, b) => distance(a) < distance(b) ? a : b);
+  }
+
+  track.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button || event.target !== selected()) return;
+    drag = { id: event.pointerId, item: event.target, x: event.clientX };
+  });
+  track.addEventListener('pointermove', event => {
+    const bounds = track.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    if (!reducedMotion.matches) track.style.setProperty('--shine', (x / bounds.width * 100) + '%');
+    if (drag?.id !== event.pointerId) return;
+    const delta = event.clientX - drag.x;
+    if (!drag.active && Math.abs(delta) < 6) return;
+    drag.active = true;
+    track.setPointerCapture(event.pointerId);
+    track.classList.add('dragging');
+    drag.destination = nearest(x);
+    const width = drag.destination.offsetWidth;
+    const center = drag.item.offsetLeft + drag.item.offsetWidth / 2 + delta;
+    const left = Math.max(2, Math.min(center - width / 2, bounds.width - width - 2));
+    track.style.setProperty('--left', left + 'px');
+    track.style.setProperty('--size', width + 'px');
+  });
+  track.addEventListener('pointerup', event => {
+    if (drag?.id !== event.pointerId) return;
+    const destination = drag.destination;
+    reset();
+    // Pointer capture routes the ensuing native click to the track itself.
+    if (destination && destination !== selected()) destination.click();
+  });
+  track.addEventListener('pointercancel', reset);
+  track.addEventListener('pointerleave', () => {
+    if (!drag?.active) reset();
+  });
+
+  const observer = new ResizeObserver(() => position(selected()));
+  for (const item of items) observer.observe(item);
+  return position;
+}
+const placeNav = glassTrack(document.querySelector('nav'));
+const placeFilter = glassTrack(document.querySelector('.filters'));
+
+// Keep drag angles unwrapped so the cube can turn through multiple revolutions.
+const orbit = document.querySelector('.orbit');
+const hand = orbit.parentElement;
+let yaw = 45;
+let pitch = -35.26;
+let grab;
+let moved = false;
+function rotateCube() {
+  orbit.style.setProperty('--turn', yaw + 'deg');
+  orbit.style.setProperty('--pitch', pitch + 'deg');
+}
+orbit.hidden = false;
+orbit.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button) return;
+  orbit.setPointerCapture(event.pointerId);
+  grab = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch };
+  moved = false;
+  orbit.classList.add('dragging');
+});
+orbit.addEventListener('pointermove', event => {
+  if (event.pointerId !== grab?.id) return;
+  const dx = event.clientX - grab.x;
+  const dy = event.clientY - grab.y;
+  if (Math.hypot(dx, dy) > 4) moved = true;
+  if (!moved) return;
+  yaw = grab.yaw + dx * 1.3;
+  pitch = grab.pitch - dy * 1.3;
+  rotateCube();
+});
+orbit.addEventListener('lostpointercapture', () => {
+  grab = null;
+  orbit.classList.remove('dragging');
+});
+orbit.addEventListener('click', event => {
+  if (event.detail && moved) return;
+  yaw += 120;
+  pitch = -35.26;
+  rotateCube();
+});
+orbit.addEventListener('keydown', event => {
+  const directions = { ArrowRight: [30, 0], ArrowLeft: [-30, 0], ArrowDown: [0, -30], ArrowUp: [0, 30] };
+  const step = directions[event.key];
+  if (!step) return;
+  event.preventDefault();
+  yaw += step[0];
+  pitch += step[1];
+  rotateCube();
+});
+hand.addEventListener('pointermove', event => {
+  if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+  const bounds = hand.getBoundingClientRect();
+  hand.style.setProperty('--glow-x', (event.clientX - bounds.left - bounds.width / 2) * .24 + 'px');
+  hand.style.setProperty('--glow-y', (event.clientY - bounds.top - bounds.height / 2) * .24 + 'px');
+});
+hand.addEventListener('pointerleave', () => {
+  hand.style.removeProperty('--glow-x');
+  hand.style.removeProperty('--glow-y');
+});
+
 function updateThemeButton() {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
   theme.setAttribute('aria-pressed', dark);
@@ -10,10 +132,16 @@ function updateThemeButton() {
 updateThemeButton();
 theme.hidden = false;
 systemDark.addEventListener('change', updateThemeButton);
-theme.addEventListener('click', () => {
+function switchTheme() {
   root.dataset.theme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
   updateThemeButton();
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+}
+theme.addEventListener('click', () => {
+  if (!document.startViewTransition || reducedMotion.matches) return switchTheme();
+  const box = theme.getBoundingClientRect();
+  root.style.setProperty('--origin', (box.left + box.width / 2) + 'px ' + (box.top + box.height / 2) + 'px');
+  document.startViewTransition(switchTheme);
 });
 
 // Keep the active link in sync with short sections that share the last screen.
@@ -22,19 +150,22 @@ const sections = nav.map(link => document.querySelector(link.hash));
 let currentLink;
 function updateNav() {
   const atEnd = window.scrollY + innerHeight >= root.scrollHeight - 2;
-  const target = sections.findIndex(section => '#' + section.id === location.hash);
   let active = 0;
   for (let i = 0; i < sections.length; i++) {
     if (sections[i].getBoundingClientRect().top <= 130) active = i;
   }
   if (atEnd) {
-    active = target >= 0 && sections[target].getBoundingClientRect().top >= 0
+    // The final paper can share the last viewport with Contact.
+    const anchor = document.getElementById(location.hash.slice(1));
+    const target = sections.indexOf(anchor?.closest('section'));
+    active = target >= 0 && !anchor.hidden && anchor.getBoundingClientRect().top >= 0
       ? target : sections.length - 1;
   }
   if (currentLink === nav[active]) return;
   currentLink?.removeAttribute('aria-current');
   currentLink = nav[active];
   currentLink.setAttribute('aria-current', 'location');
+  placeNav(currentLink);
 }
 updateNav();
 window.addEventListener('scroll', updateNav, { passive: true });
@@ -52,11 +183,11 @@ function filterProjects(topic) {
     project.hidden = topic !== 'all' && project.dataset.topic !== topic;
   }
   const count = projects.filter(project => !project.hidden).length;
-  document.getElementById('result-count').textContent = count + ' projects shown';
+  document.getElementById('result-count').textContent = count === 1 ? '1 publication shown' : count + ' publications shown';
+  placeFilter(filters.querySelector('[aria-pressed=true]'));
   updateNav();
 }
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   // Already visible entries stay put. Each new row eases in just once.
   const arriving = new IntersectionObserver(entries => {
@@ -73,12 +204,19 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 
 filters.hidden = false;
+placeFilter(filters.querySelector('[aria-pressed=true]'));
 for (const button of filters.children) {
   button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') return;
-    const apply = () => filterProjects(button.dataset.filter);
-    if (document.startViewTransition && !reducedMotion.matches) document.startViewTransition(apply);
-    else apply();
+    filterProjects(button.dataset.filter);
+    if (reducedMotion.matches) return;
+    const visible = projects.filter(item => !item.hidden);
+    visible.forEach((item, i) => {
+      item.animate([
+        { opacity: .5, transform: 'translateY(10px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 315, delay: i * 35, easing: 'ease-out', fill: 'backwards' });
+    });
   });
 }
 for (const link of document.querySelectorAll('.bio a')) {
@@ -94,21 +232,192 @@ window.addEventListener('hashchange', () => {
   }
 });
 
+// The inline preview and the enlarged viewer share the same ordered media.
+const showcase = document.querySelector('.showcase');
+const preview = showcase.querySelector('.demo-link');
+const slides = [...preview.querySelectorAll('[data-name]')];
+const playBadge = preview.querySelector('.play');
+const toggle = showcase.querySelector('.toggle');
+const gallery = document.getElementById('demo');
+const expanded = gallery.querySelector('.expanded');
+const sourceLink = gallery.querySelector('.source-link');
+let slide = 0;
+let inView = false;
+let playing = !reducedMotion.matches && !navigator.connection?.saveData;
+let slideTimer;
+
+function updatePlayback() {
+  clearTimeout(slideTimer);
+  const item = slides[slide];
+  const active = playing && inView && !document.hidden && !document.querySelector('dialog[open]');
+  toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+  toggle.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
+  playBadge.hidden = playing || item.tagName !== 'VIDEO';
+  if (!active) {
+    item.pause?.();
+    return;
+  }
+  if (item.tagName === 'VIDEO') {
+    // Wait for the clip's actual end, including any time spent buffering.
+    item.play().catch(error => {
+      if (error.name === 'AbortError' || item !== slides[slide]) return;
+      playing = false;
+      updatePlayback();
+    });
+    const next = slides[slide + 1];
+    if (next?.tagName === 'IMG') next.loading = 'eager';
+  } else {
+    slideTimer = setTimeout(() => selectSlide(slide + 1), 5200);
+  }
+}
+
+function selectSlide(index) {
+  const old = slides[slide];
+  old.pause?.();
+  slide = (index + slides.length) % slides.length;
+  const item = slides[slide];
+  if (old !== item && item.tagName === 'VIDEO') item.currentTime = 0;
+  slides.forEach((media, i) => {
+    media.hidden = i !== slide;
+    dots[i].setAttribute('aria-pressed', i === slide);
+  });
+  preview.href = item.src;
+  preview.setAttribute('aria-label', 'Expand PriDex · ' + item.dataset.name);
+  updatePlayback();
+  if (gallery.open) showExpanded();
+}
+
+const dots = slides.map((item, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.title = item.dataset.name;
+  button.setAttribute('aria-label', 'Show ' + item.dataset.name);
+  button.addEventListener('click', () => selectSlide(index));
+  showcase.querySelector('.dots').append(button);
+  item.addEventListener('ended', () => {
+    if (item === slides[slide] && playing && !gallery.open) selectSlide(slide + 1);
+  });
+  return button;
+});
+toggle.addEventListener('click', () => {
+  playing = !playing;
+  updatePlayback();
+});
+showcase.querySelector('.enlarge').addEventListener('click', () => preview.click());
+showcase.querySelector('.transport').hidden = false;
+selectSlide(0);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .45;
+    updatePlayback();
+  }, { threshold: .45 }).observe(preview);
+} else {
+  inView = true;
+  updatePlayback();
+}
+document.addEventListener('visibilitychange', updatePlayback);
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) {
+    playing = false;
+    updatePlayback();
+  }
+});
+
+// A horizontal swipe chooses a slide. A tap still opens the larger view.
+let swipe;
+preview.addEventListener('pointerdown', event => {
+  if (event.button || !event.isPrimary) return;
+  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  preview.setPointerCapture(event.pointerId);
+});
+preview.addEventListener('pointercancel', () => { swipe = null; });
+preview.addEventListener('pointerup', event => {
+  if (event.pointerId !== swipe?.id) return;
+  const dx = event.clientX - swipe.x;
+  const dy = event.clientY - swipe.y;
+  if (Math.abs(dx) < Math.max(32, Math.abs(dy) * 1.3)) return;
+  swipe.moved = true;
+  selectSlide(slide + (dx < 0 ? 1 : -1));
+});
+preview.addEventListener('click', event => {
+  if (event.detail && swipe?.moved) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+  swipe = null;
+});
+
+// Browsing enlarged figures stays manual so that a diagram never disappears
+// while someone is reading it. Use the unscaled image to zoom around a point.
+function showExpanded() {
+  const item = slides[slide].cloneNode();
+  const isVideo = item.tagName === 'VIDEO';
+  document.getElementById('demo-title').textContent = 'PriDex · ' + item.dataset.name;
+  gallery.querySelector('.counter').textContent = (slide + 1) + ' / ' + slides.length;
+  expanded.querySelector('video')?.pause();
+  if (isVideo) {
+    item.controls = true;
+    item.muted = true;
+    expanded.replaceChildren(item);
+    sourceLink.querySelector('span').textContent = 'Real robot, 3× speed';
+    sourceLink.href = 'https://yanghong-liu.github.io/pridex.html#task-demos';
+    item.play().catch(() => {}); // Native controls remain available.
+  } else {
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.setAttribute('aria-label', 'Zoom figure');
+    zoom.setAttribute('aria-pressed', false);
+    item.loading = 'eager';
+    zoom.append(item);
+    expanded.replaceChildren(zoom);
+    sourceLink.querySelector('span').textContent = 'Full-size figure';
+    sourceLink.href = item.src;
+    zoom.addEventListener('click', event => {
+      const rect = item.getBoundingClientRect();
+      const x = event.detail ? (event.clientX - rect.left) / rect.width : .5;
+      const y = event.detail ? (event.clientY - rect.top) / rect.height : .5;
+      zoom.setAttribute('aria-pressed', zoom.getAttribute('aria-pressed') !== 'true');
+      expanded.scrollLeft = x * expanded.scrollWidth - expanded.clientWidth / 2;
+      expanded.scrollTop = y * expanded.scrollHeight - expanded.clientHeight / 2;
+    });
+  }
+  expanded.scrollTo(0, 0);
+}
+gallery.querySelector('.previous').addEventListener('click', () => selectSlide(slide - 1));
+gallery.querySelector('.next').addEventListener('click', () => selectSlide(slide + 1));
+for (const container of [showcase, gallery]) {
+  container.addEventListener('keydown', event => {
+    if (event.target.matches('video, .expanded [aria-pressed=true]')) return;
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    selectSlide(slide + (event.key === 'ArrowRight' ? 1 : -1));
+    if (event.target.closest('.dots')) dots[slide].focus();
+  });
+}
+gallery.addEventListener('close', () => {
+  if (gallery.open) return;
+  expanded.querySelector('video')?.pause();
+  expanded.replaceChildren();
+});
+
 // Real links still point to the media and citation if dialogs are unavailable.
 for (const link of document.querySelectorAll('[data-dialog]')) {
   const dialog = document.getElementById(link.dataset.dialog);
   if (!dialog.showModal) continue;
-  const video = dialog.querySelector('video');
   link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const top = window.scrollY;
     dialog.showModal();
+    dialog.scrollTop = 0;
     window.scrollTo({ top, behavior: 'instant' });
-    if (video) video.play().catch(() => {}); // Native controls remain available.
+    if (dialog === gallery) selectSlide(Number(link.dataset.figure ?? slide));
+    else updatePlayback();
   });
-  dialog.addEventListener('close', () => video?.pause());
+}
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('close', updatePlayback);
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Feiyang Yang · Robotics &amp; Embodied Intelligence</title>
-  <meta name="description" content="Feiyang Yang (Felix). Research in contact-rich robotic manipulation, tactile learning, reinforcement learning, and human-inspired motion.">
+  <meta name="description" content="Feiyang Yang (Felix). Publications on robot learning, musculoskeletal control, and tactile sensing in badminton.">
   <link rel="canonical" href="https://felixyangucas.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Feiyang Yang · Robotics &amp; Embodied Intelligence">
-  <meta property="og:description" content="Learning to interact with the physical world. Research projects in manipulation, touch, and human-inspired motion.">
+  <meta property="og:description" content="Research in robot learning, dexterous manipulation, and human motor skills.">
   <meta property="og:url" content="https://felixyangucas.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,6 +48,15 @@
     <symbol id="copy" viewBox="0 0 24 24">
       <rect x="8" y="8" width="13" height="14" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
     </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M6 6h12v12"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.3q0-2 1.7-1l13 7.7q1.6 1 0 2l-13 7.7q-1.7 1-1.7-1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   </svg>
 
@@ -58,13 +67,12 @@
           <path d="M8 5h18l-2 6H13l-1.6 5H21l-2 6H9.5L6 33H0zM27 5h7l2 10L44 5h4v3L37 22l-3.5 11h-7l3.7-12z"/>
         </svg>
       </a>
-      <nav aria-label="Main navigation">
+      <nav class="track" aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#software">Software</a>
+        <a href="#research">Publications</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="icon-button theme" type="button" aria-label="Dark mode" hidden>
+      <button class="icon-button theme glass-button" type="button" aria-label="Dark mode" hidden>
         <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.8A9 9 0 0 1 10.2 3.1a9 9 0 1 0 10.7 10.7Z"/></svg>
         <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
       </button>
@@ -77,13 +85,15 @@
         <h1 id="hero-title">Feiyang Yang <span class="alias">(Felix)</span></h1>
         <p class="byline">Robotics &amp; Embodied Intelligence</p>
       </div>
-      <div class="hand" aria-hidden="true">
-        <img src="assets/hand.webp" width="1254" height="1254" alt="A mechanical hand reaching for a blue wireframe cube" fetchpriority="high">
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hand">
+        <img src="assets/hand.webp" width="1254" height="1254" alt="A mechanical hand reaching for a blue glass cube" fetchpriority="high" draggable="false">
+        <button type="button" class="orbit" aria-label="Rotate the cube" title="Drag or tap to rotate" hidden>
+          <span class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
       </div>
       <div class="bio">
-        <p>I study how robots learn to interact with the physical world. My work focuses on <a href="#pridex">dexterous manipulation</a>, <a href="#tactile-learning">tactile perception</a>, and <a href="#musclemimic">human-inspired motion</a>.</p>
-        <p>I use reinforcement learning to help robots build on human demonstrations. My current projects range from pouring water with two hands to hitting a badminton forehand clear.</p>
+        <p>I study how robots learn physical skills from people. My work spans <a href="#pridex">dexterous manipulation</a>, <a href="#synergy">musculoskeletal control</a>, and <a href="#backhand">tactile sensing</a>.</p>
+        <p>How do two hands coordinate to pour water? How do fingers shift their grip during a badminton stroke? I use reinforcement learning and human motion data to study how these skills emerge.</p>
       </div>
       <div class="profile-links" aria-label="Profile links">
         <a href="mailto:feiyang.yang0627@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
@@ -94,81 +104,81 @@
 
     <section id="research" aria-labelledby="research-title">
       <div class="section-heading">
-        <h2 id="research-title">Research</h2>
-        <div class="filters" role="group" aria-label="Filter research by topic" hidden>
+        <h2 id="research-title">Publications</h2>
+        <div class="filters track" role="group" aria-label="Filter publications by type" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="manipulation" aria-pressed="false">Manipulation</button>
-          <button type="button" data-filter="motion" aria-pressed="false">Motion</button>
+          <button type="button" data-filter="conference" aria-pressed="false">Conference</button>
+          <button type="button" data-filter="journal" aria-pressed="false">Journal</button>
+          <button type="button" data-filter="preprint" aria-pressed="false">Preprint</button>
         </div>
         <span class="sr-only" id="result-count" role="status"></span>
       </div>
 
-      <article class="project" id="pridex" data-topic="manipulation" aria-labelledby="pridex-title">
-        <a class="visual demo-link" href="assets/pridex.mp4" data-dialog="demo" aria-label="Play the PriDex pouring demo at 3× speed">
-          <img src="assets/pridex.webp" width="960" height="540" alt="A two-armed robot pours water from a bottle into a blue cup">
-          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8q0-1.5 1.4-.7l12 7.2q1.2.7 0 1.4l-12 7.2q-1.4.8-1.4-.7Z"/></svg></span>
-        </a>
+      <article class="project latest" id="capc" data-topic="conference" aria-labelledby="capc-title">
+        <div>
+          <div class="announcement"><h3 id="capc-title">CAPC</h3><span>AAAI 2027</span></div>
+          <p class="authors">Xinpan&nbsp;Meng et al.</p>
+        </div>
+        <a href="https://aaai.org/conference/aaai/aaai-27/">Conference site<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </article>
+
+      <article class="project" id="pridex" data-topic="preprint" aria-labelledby="pridex-title">
+        <div class="showcase" role="group" aria-label="PriDex videos and paper figures">
+          <a class="visual demo-link" href="assets/pridex.mp4" data-dialog="demo" aria-label="View PriDex pouring water at 3× speed">
+            <video muted playsinline preload="none" poster="assets/pridex.webp" src="assets/pridex.mp4" data-name="Pouring water" aria-label="Two robot hands lift a bottle and cup, then pour water into the cup at 3× speed."></video>
+            <img hidden loading="lazy" src="assets/pridex-method.webp" width="2400" height="1333" data-name="Figure 2 · Method" alt="PriDex extracts motion from video, refines it in simulation, then trains a vision policy for the real robot.">
+            <video hidden muted playsinline preload="none" poster="assets/pridex-cleaning.webp" src="assets/pridex-cleaning.mp4" data-name="Cleaning a plate" aria-label="The robot holds a plate with one hand and wipes it with the other at 3× speed."></video>
+            <img hidden loading="lazy" src="assets/pridex-tasks.webp" width="2400" height="1193" data-name="Figure 3 · Tasks" alt="Pairs of human and simulated robot demonstrations for pouring, cleaning a plate, sweeping and opening a bottle.">
+            <video hidden muted playsinline preload="none" poster="assets/pridex-sweeping.webp" src="assets/pridex-sweeping.mp4" data-name="Sweeping a table" aria-label="The robot uses a brush and dustpan to sweep a table at 3× speed."></video>
+            <img hidden loading="lazy" src="assets/pridex-overview.webp" width="2400" height="660" data-name="Figure 1 · Overview" alt="From hand and object trajectories in human videos to two-handed manipulation on a physical robot.">
+            <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+          </a>
+          <div class="transport" hidden>
+            <button class="toggle" type="button" aria-label="Play slideshow"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+            <div class="dots" role="group" aria-label="Select a video or figure"></div>
+            <button class="enlarge" type="button" aria-label="Expand current video or figure" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          </div>
+        </div>
         <div>
           <h3 id="pridex-title"><a href="https://arxiv.org/abs/2611.21908">From Human Videos to Bimanual Dexterous Manipulation Data: <span>Confidence-Guided</span> RL Refinement of Video Priors</a></h3>
           <p class="authors">Yanghong&nbsp;Liu, Yang&nbsp;Chen, Kailang&nbsp;Xu, Bang&nbsp;Du, <strong>Feiyang&nbsp;Yang</strong>, Jiawei&nbsp;Xia, Zhengtao&nbsp;Yao, Yubiao&nbsp;Zhang, Masayoshi&nbsp;Tomizuka, Ruihai&nbsp;Wu, Wei&nbsp;Zhan</p>
-          <p class="venue"><em>arXiv</em>, 2026</p>
+          <p class="venue">arXiv 2026</p>
           <p>PriDex turns human videos into robot demonstrations. When an object is hard to track, it gives more weight to the motion of the person’s wrists.</p>
           <div class="links">
             <a href="https://arxiv.org/pdf/2611.21908"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+            <a href="https://arxiv.org/pdf/2611.21908#page=3" data-dialog="demo" data-figure="1"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Method</a>
             <a href="https://yanghong-liu.github.io/pridex.html"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Project</a>
             <a href="https://arxiv.org/bibtex/2611.21908" data-dialog="citation"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
           </div>
         </div>
       </article>
-      <article class="project" id="musclemimic" data-topic="motion" aria-labelledby="musclemimic-title">
-        <div class="visual">
-          <img src="assets/research.webp" width="971" height="1619" loading="lazy" alt="Concept illustration of three stages of an overhead badminton stroke">
-        </div>
-        <div>
-          <h3 id="musclemimic-title">MuscleMimic: Learning Badminton Skills from Human Motion</h3>
-          <p class="venue">Ongoing research</p>
-          <p>I reconstruct badminton swings from video and transfer them to a musculoskeletal model. Starting with the forehand clear, I’m exploring how motion tracking, policy distillation, and reinforcement learning can help the model adapt to incoming shuttles.</p>
-          <div class="links">
-            <a href="https://github.com/yangfeiyang-123/badminton_racket_court_shuttlecock"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Simulation code</a>
-          </div>
-        </div>
-      </article>
-      <article class="project" id="tactile-learning" data-topic="manipulation" aria-labelledby="tactile-title">
-        <div class="visual">
-          <img src="assets/research.webp" width="971" height="1619" loading="lazy" alt="Concept illustration of contact pressure under a robotic fingertip">
-        </div>
-        <div>
-          <h3 id="tactile-title">Learning Through Touch</h3>
-          <p class="venue">Research interests</p>
-          <p>When a hand blocks the camera’s view, what can touch tell a robot about its grip? I’m interested in how vision-language-action policies can use tactile feedback during contact, and how reinforcement learning can refine those responses after training.</p>
-        </div>
-      </article>
-      <article class="project" id="g1" data-topic="motion" aria-labelledby="g1-title">
-        <div class="visual">
-          <img src="assets/research.webp" width="971" height="1619" loading="lazy" alt="Concept illustration of a human walking pose transferred to a humanoid robot">
-        </div>
-        <div>
-          <h3 id="g1-title">Video → SMPL → Unitree G1</h3>
-          <p class="venue">Research infrastructure</p>
-          <p>This pipeline reconstructs human motion from video with WHAM, fits a fixed-shape SMPL body, and maps the motion to the Unitree G1. Synchronized previews let me check the robot’s motion against the human reference before training.</p>
-          <div class="links">
-            <a href="https://github.com/yangfeiyang-123/humanoide_to_msk"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Retargeting code</a>
-          </div>
-        </div>
-      </article>
-      <p class="caption">Images for MuscleMimic, Learning Through Touch, and Unitree G1 are conceptual illustrations.</p>
-    </section>
 
-    <section id="software" aria-labelledby="software-title">
-      <div class="section-heading"><h2 id="software-title">Software</h2></div>
-      <article class="project software" aria-labelledby="harbor-title">
-        <img src="assets/harbor.png" width="88" height="88" alt="Harbor app icon" loading="lazy">
+      <article class="project" id="synergy" data-topic="journal" aria-labelledby="synergy-title">
+        <p class="finding"><strong>14.9%</strong> maximum energy savings over the PPO baseline</p>
         <div>
-          <h3 id="harbor-title"><a href="https://github.com/yangfeiyang-123/Harbor">Harbor</a></h3>
-          <p>I built Harbor to work on remote robotics experiments from my Mac. It brings SSH terminals, remote files, a code editor, and simulation viewers into one native macOS app.</p>
+          <h3 id="synergy-title"><a href="https://doi.org/10.1109/TBME.2026.3651379">Muscle Synergy-Guided Reinforcement Learning for Embodied Musculoskeletal Motion Skill Learning</a></h3>
+          <p class="authors">Lijun&nbsp;Han, Long&nbsp;Cheng, Muyuan&nbsp;Ma, <strong>Feiyang&nbsp;Yang</strong>, Houcheng&nbsp;Li</p>
+          <p class="venue">IEEE TBME 2026</p>
+          <p>We use patterns of muscle coordination to guide reinforcement learning. A musculoskeletal model learns four badminton net shots and a forehand high serve.</p>
           <div class="links">
-            <a href="https://github.com/yangfeiyang-123/Harbor"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Code</a>
-            <a href="https://github.com/yangfeiyang-123/Harbor/releases/latest"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Releases</a>
+            <a href="https://doi.org/10.1109/TBME.2026.3651379"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41525621/" data-dialog="synergy-detail"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Overview</a>
+            <a href="https://api.crossref.org/works/10.1109/TBME.2026.3651379/transform/application/x-bibtex" data-dialog="synergy-cite"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="backhand" data-topic="conference" aria-labelledby="backhand-title">
+        <p class="finding"><strong>99.46%</strong> classification accuracy across four backhand strokes</p>
+        <div>
+          <h3 id="backhand-title"><a href="https://doi.org/10.1109/EMBC58623.2025.11254328">Preliminary study on the badminton backhand skill analysis based on the tactile glove</a></h3>
+          <p class="authors">Haoyang&nbsp;Tian, Yuan&nbsp;Gao, <strong>Feiyang&nbsp;Yang</strong>, Zhengwei&nbsp;Li, Long&nbsp;Cheng</p>
+          <p class="venue">IEEE EMBC 2025</p>
+          <p>We recorded how four skilled badminton players grip a racket. Pressure signals from a tactile glove distinguish four backhand strokes and reveal how each finger contributes.</p>
+          <div class="links">
+            <a href="https://doi.org/10.1109/EMBC58623.2025.11254328"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41336695/" data-dialog="backhand-detail"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Overview</a>
+            <a href="https://api.crossref.org/works/10.1109/EMBC58623.2025.11254328/transform/application/x-bibtex" data-dialog="backhand-cite"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
           </div>
         </div>
       </article>
@@ -190,16 +200,19 @@
 
   <dialog id="demo" aria-labelledby="demo-title">
     <form method="dialog">
-      <h2 id="demo-title">PriDex · Pouring water</h2>
-      <button class="icon-button" aria-label="Close video"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="demo-title">PriDex</h2>
+      <button class="icon-button" aria-label="Close gallery"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </form>
-    <video controls muted playsinline preload="none" src="assets/pridex.mp4" poster="assets/pridex.webp" aria-label="Two robotic hands lift a bottle and cup, then pour water into the cup at three times real speed.">
-      <a href="assets/pridex.mp4">Watch the demonstration</a>
-    </video>
-    <p>Real robot, 3× speed · <a href="https://yanghong-liu.github.io/pridex.html#task-demos">More demos by Yanghong Liu and the PriDex team</a></p>
+    <div class="expanded"></div>
+    <div class="gallery-bar">
+      <a href="https://yanghong-liu.github.io/pridex.html#task-demos" class="source-link" target="_blank" rel="noopener"><span>Project</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button type="button" class="icon-button previous" aria-label="Previous video or figure"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+      <span class="counter" aria-live="polite"></span>
+      <button type="button" class="icon-button next" aria-label="Next video or figure"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
   </dialog>
 
-  <dialog id="citation" aria-labelledby="citation-title">
+  <dialog class="reference" id="citation" aria-labelledby="citation-title">
     <form method="dialog">
       <h2 id="citation-title">Cite PriDex</h2>
       <button class="icon-button" aria-label="Close citation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
@@ -214,6 +227,60 @@
   url={https://arxiv.org/abs/2611.21908}
 }</code></pre>
     <button type="button" data-copy="#citation code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+  </dialog>
+
+  <dialog class="overview" id="synergy-detail" aria-labelledby="synergy-heading">
+    <form method="dialog">
+      <h2 id="synergy-heading">Muscle synergies in badminton</h2>
+      <button class="icon-button" aria-label="Close overview"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <p>Controlling every muscle independently makes it difficult to learn a new movement. We combined a controller that activates muscles in groups with a second controller that adjusts individual signals.</p>
+    <p>In the four net-shot tasks, the model tracked expert movement with an average root mean square error below 0.015 radians. It used up to 14.9% less energy than the baseline trained with proximal policy optimization (PPO).</p>
+    <a href="https://doi.org/10.1109/TBME.2026.3651379">IEEE Transactions on Biomedical Engineering, 2026 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </dialog>
+
+  <dialog class="overview" id="backhand-detail" aria-labelledby="backhand-heading">
+    <form method="dialog">
+      <h2 id="backhand-heading">Reading a backhand through grip pressure</h2>
+      <button class="icon-button" aria-label="Close overview"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <p>Four high-level players wore a tactile glove while performing four different backhand strokes. A neural network classified the strokes with 99.46% overall accuracy on the study dataset.</p>
+    <p>We also examined how much each finger contributed. For the active straight shot, the thumb contributed most, followed by the index finger.</p>
+    <a href="https://doi.org/10.1109/EMBC58623.2025.11254328">IEEE EMBC, 2025 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </dialog>
+
+  <dialog class="reference" id="synergy-cite" aria-labelledby="synergy-cite-title">
+    <form method="dialog">
+      <h2 id="synergy-cite-title">Cite the TBME paper</h2>
+      <button class="icon-button" aria-label="Close citation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <pre><code>@article{han2026muscle,
+  title={Muscle Synergy-Guided Reinforcement Learning for Embodied Musculoskeletal Motion Skill Learning},
+  author={Han, Lijun and Cheng, Long and Ma, Muyuan and Yang, Feiyang and Li, Houcheng},
+  journal={IEEE Transactions on Biomedical Engineering},
+  volume={73},
+  number={10},
+  pages={3300--3311},
+  year={2026},
+  doi={10.1109/TBME.2026.3651379}
+}</code></pre>
+    <button type="button" data-copy="#synergy-cite code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+  </dialog>
+
+  <dialog class="reference" id="backhand-cite" aria-labelledby="backhand-cite-title">
+    <form method="dialog">
+      <h2 id="backhand-cite-title">Cite the EMBC paper</h2>
+      <button class="icon-button" aria-label="Close citation"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <pre><code>@inproceedings{tian2025backhand,
+  title={Preliminary study on the badminton backhand skill analysis based on the tactile glove},
+  author={Tian, Haoyang and Gao, Yuan and Yang, Feiyang and Li, Zhengwei and Cheng, Long},
+  booktitle={2025 47th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
+  pages={1--6},
+  year={2025},
+  doi={10.1109/EMBC58623.2025.11254328}
+}</code></pre>
+    <button type="button" data-copy="#backhand-cite code" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
   </dialog>
   <div class="toast" role="status"></div>
 </body>
