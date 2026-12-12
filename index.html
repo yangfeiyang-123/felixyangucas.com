@@ -30,9 +30,6 @@
     <symbol id="mail" viewBox="0 0 24 24">
       <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
     </symbol>
-    <symbol id="download" viewBox="0 0 24 24">
-      <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-    </symbol>
     <symbol id="scholar" viewBox="0 0 24 24">
       <path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/>
     </symbol>
@@ -58,6 +55,9 @@
     </symbol>
     <symbol id="out" viewBox="0 0 24 24">
       <path d="M6 18 18 6M6 6h12v12"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/>
     </symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.3q0-2 1.7-1l13 7.7q1.6 1 0 2l-13 7.7q-1.7 1-1.7-1Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
@@ -224,33 +224,53 @@
     </section>
 
     <section id="software" aria-labelledby="software-title">
-      <h2 id="software-title">Software</h2>
-      <article id="harbor" class="app" aria-labelledby="harbor-title">
-        <img class="app-icon" src="assets/harbor.png" width="80" height="80" alt="Harbor app icon" loading="lazy">
-        <div class="app-info">
-          <h3 id="harbor-title"><a href="https://github.com/yangfeiyang-123/Harbor">Harbor</a> <span class="version">0.36.0</span></h3>
-          <p>I built Harbor to run robotics experiments on remote machines from my Mac. It brings SSH terminals, remote files, a code editor, and simulation viewers into one workspace.</p>
-          <div class="links">
-            <a href="https://github.com/yangfeiyang-123/Harbor"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Source</a>
-            <a href="https://github.com/yangfeiyang-123/Harbor/releases/tag/v0.36.0">Installation guide<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="section-heading">
+        <h2 id="software-title">Software</h2>
+        <p>macOS 14+ · Apple silicon</p>
+      </div>
+      <div class="apps">
+        <article id="harbor" aria-labelledby="harbor-title">
+          <div class="showcase" data-label="Harbor" role="group" aria-label="Harbor video">
+            <a class="visual" href="assets/harbor-promo.mp4" data-dialog="demo" aria-label="Play the Harbor demo, 59 seconds">
+              <video muted playsinline preload="none" poster="assets/harbor-poster.webp" src="assets/harbor-preview.mp4" data-name="Demo" aria-label="Harbor displays a robot arm simulation running on a remote server."></video>
+              <span class="duration" aria-hidden="true"><svg class="icon"><use href="#play"/></svg>0:59</span>
+            </a>
           </div>
-        </div>
-        <div class="app-actions">
-          <a class="app-download" href="https://github.com/yangfeiyang-123/Harbor/releases/download/v0.36.0/Harbor-0.36.0-macOS-arm64.dmg" aria-label="Download Harbor 0.36.0 for Mac, DMG, 5.6 MB" aria-describedby="harbor-platform">
-            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download for Mac
-          </a>
-          <p class="platform" id="harbor-platform">Apple silicon · macOS 14+</p>
-        </div>
-      </article>
-      <article id="margin" class="app" aria-labelledby="margin-title">
-        <span class="app-initial" aria-hidden="true">M</span>
-        <div class="app-info">
-          <h3 id="margin-title">Margin</h3>
-          <div class="links">
-            <a href="mailto:yangfeiyang23@mails.ucas.ac.cn?subject=Margin%20download" aria-label="Email Feiyang about downloading Margin"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email for download details</a>
+          <div class="app-heading">
+            <img loading="lazy" src="assets/harbor-icon.webp" width="46" height="46" alt="Harbor icon" aria-hidden="true">
+            <h3 id="harbor-title"><a href="https://github.com/yangfeiyang-123/Harbor">Harbor</a></h3>
+            <span>v0.36.0</span>
           </div>
-        </div>
-      </article>
+          <p>Edit code over SSH and watch simulations run on a remote server. If the connection drops, reconnect to the same terminal and catch up on the output you missed.</p>
+          <div class="links">
+            <a class="download" href="https://github.com/yangfeiyang-123/Harbor/releases/download/v0.36.0/Harbor-0.36.0-macOS-arm64.dmg" aria-label="Download Harbor for Mac (DMG, 5.6 MB)"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download DMG</a>
+            <a href="https://github.com/yangfeiyang-123/Harbor" aria-label="Harbor on GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+        </article>
+        <article id="margin" aria-labelledby="margin-title">
+          <div class="showcase" data-label="Margin" role="group" aria-label="Margin video">
+            <a class="visual" href="assets/margin-promo.mp4" data-dialog="demo" aria-label="Play the Margin demo, 38 seconds">
+              <video muted playsinline preload="none" poster="assets/margin-poster.webp" src="assets/margin-preview.mp4" data-name="Demo" aria-label="Margin shows a highlighted passage and a handwritten note beside a paper."></video>
+              <span class="duration" aria-hidden="true"><svg class="icon"><use href="#play"/></svg>0:38</span>
+            </a>
+          </div>
+          <div class="app-heading">
+            <img loading="lazy" src="assets/margin-icon.webp" width="46" height="46" alt="Margin icon" aria-hidden="true">
+            <h3 id="margin-title"><a href="https://margin-reader.neon-dace-3472.chatgpt.site/">Margin</a></h3>
+            <span>v0.3.1 beta</span>
+          </div>
+          <p>Organize papers by topic, annotate PDFs, and ask questions about a selected passage. When you’re ready to write, export your notes to Markdown.</p>
+          <div class="links">
+            <a class="download" href="downloads/Margin-0.3.1-macOS-arm64.dmg" download aria-label="Download Margin for Mac (DMG, 7.6 MB)"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download DMG</a>
+            <a href="https://margin-reader.neon-dace-3472.chatgpt.site/" aria-label="Margin website"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>Website</a>
+          </div>
+        </article>
+      </div>
+      <details class="install">
+        <summary>Installing on macOS</summary>
+        <p>Open the DMG, drag the app to Applications, then eject the disk image. Both apps require an Apple silicon Mac running macOS 14 or later. These builds are ad hoc signed and have not been notarized by Apple.</p>
+        <p>Check the <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a> or read the <a href="https://github.com/yangfeiyang-123/Harbor/releases/tag/v0.36.0">Harbor release notes</a>. Margin’s disk image includes a Guide folder with setup instructions and the browser extension source changes.</p>
+      </details>
     </section>
 
     <section id="contact" aria-labelledby="contact-title">

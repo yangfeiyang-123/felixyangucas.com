@@ -42,20 +42,19 @@ filters, media playback and copying citations and the email address.
 
 ## Software videos
 
-Select the finished exports and run the commands below from this checkout.
-The optional importer requires Python 3 and FFmpeg with libx264 and libwebp.
+Re-encode a 16:9 master with Python 3 and FFmpeg (libx264 and libwebp).
 
 ```sh
-python3 scripts/import_promo.py harbor "/path/to/Harbor demo.mov"
-python3 scripts/import_promo.py margin "/path/to/Margin demo.mp4"
+python3 scripts/import_promo.py harbor "/path/to/Harbor demo.mov" --preview-time 41.47 --poster-time 43.62
+python3 scripts/import_promo.py margin "/path/to/Margin demo.mp4" --preview-time 9.61 --poster-time 12.98
 python3 scripts/check.py
 ```
 
-Each import replaces the app's icon in its row with a muted preview. The
-script writes a web MP4 and WebP frame to `assets/` and updates `index.html`.
-Use `--poster-time 00:00:04.5` to choose a frame. Original files stay local.
-Check both clips, including their audio, before committing. The importer
-does not publish the changes. The expanded player has native audio controls.
+The importer writes a web MP4, silent excerpt and WebP poster. Adjust the
+duration label and description in `index.html` if needed. A short muted
+excerpt plays once in view, unless the viewer prefers reduced motion or
+data saving. Opening a demo loads the full film with sound and native
+controls. The same download is available below the expanded player.
 
 ## Sources and maintenance
 
@@ -97,14 +96,18 @@ does not publish the changes. The expanded player has native audio controls.
   original manuscript and private review links are excluded from this site.
 - The existing decorative mechanical hand in the introduction is a generated
   illustration. No publication uses a generated illustration.
-- [Software](https://felixyangucas.com/#software) follows Publications. The
-  [Harbor](https://github.com/yangfeiyang-123/Harbor) download points directly to
-  the official Apple silicon DMG. When upgrading, verify the release checksum
-  and update the version, file size, installation guide and download URL together.
-  Harbor’s icon and license are in `assets/`. Margin currently links to email
-  for download inquiries.
-- Inter and Source Serif 4 are hosted locally, with SIL Open Font Licenses in
-  `assets/fonts/`. The small
+- [Harbor](https://github.com/yangfeiyang-123/Harbor/releases/tag/v0.36.0) links
+  to its GitHub release DMG. [Margin](https://margin-reader.neon-dace-3472.chatgpt.site/)
+  uses the app from public release `2909ec076712` (0.3.1 build 4), repackaged
+  as a DMG. Its Guide folder includes the manual, installation instructions and
+  browser extension source changes. Update `downloads/SHA256SUMS.txt` and the
+  displayed version when changing either download.
+- The software films are rendered from the original Harbor and Margin animation
+  projects. The site serves 1600 × 900 H.264/AAC versions. The poster links open
+  the full film on request and work without scripting. Keep the `#harbor` and
+  `#margin` destinations used in the end titles.
+- Inter and Source Serif 4 are hosted
+  locally, with SIL Open Font Licenses in `assets/fonts/`. The small
   `name.woff2` file is a Noto Serif CJK SC subset for 杨飞洋.
 
 ## Deployment

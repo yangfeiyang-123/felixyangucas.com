@@ -198,7 +198,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       target.addEventListener('animationend', () => target.classList.remove('arrive'), { once: true });
     }
   });
-  for (const project of document.querySelectorAll('.project, .app')) {
+  for (const project of document.querySelectorAll('.project, .apps article')) {
     if (project.getBoundingClientRect().top > innerHeight) arriving.observe(project);
   }
 }
@@ -249,6 +249,8 @@ function createPreview(showcase) {
   const preview = showcase.querySelector('.visual');
   const slides = [...preview.querySelectorAll('[data-name]')];
   const single = slides.length === 1;
+  // The two app links open full films. Their inline videos are short, silent excerpts.
+  const film = single ? preview.href : null;
   showcase.querySelector('.dots').hidden = single;
   const playBadge = preview.querySelector('.play');
   const toggle = showcase.querySelector('.toggle');
@@ -262,7 +264,8 @@ function createPreview(showcase) {
     clearTimeout(slideTimer);
     const item = slides[slide];
     const active = playing && inView && !document.hidden && !document.querySelector('dialog[open]');
-    toggle.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + (single ? 'video' : 'slideshow'));
+    if (single) toggle.hidden = !playing && !item.currentTime;
+    toggle.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + (single ? label + ' preview' : 'slideshow'));
     toggle.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
     if (playBadge) playBadge.hidden = playing || item.tagName !== 'VIDEO';
     if (!active) {
@@ -294,11 +297,13 @@ function createPreview(showcase) {
       media.hidden = i !== slide;
       dots[i].setAttribute('aria-pressed', i === slide);
     });
-    preview.href = item.src;
-    preview.setAttribute('aria-label', 'Expand ' + label + ' · ' + item.dataset.name);
+    if (!single) {
+      preview.href = item.src;
+      preview.setAttribute('aria-label', 'Expand ' + label + ' · ' + item.dataset.name);
+    }
     updatePlayback();
     if (gallery.open && currentGallery?.showcase === showcase) {
-      showExpanded(item, showcase.dataset, slide, slides.length);
+      showExpanded(item, showcase.dataset, slide, slides.length, film);
     }
   }
 
@@ -311,7 +316,10 @@ function createPreview(showcase) {
     showcase.querySelector('.dots').append(button);
     item.addEventListener('ended', () => {
       if (item !== slides[slide] || !playing || gallery.open) return;
-      if (single) playing = false;
+      if (single) {
+        playing = false;
+        item.load(); // Return to the poster after one preview.
+      }
       selectSlide(slide + 1);
     });
     return button;
@@ -382,7 +390,7 @@ function syncPlayback() {
 document.addEventListener('visibilitychange', syncPlayback);
 
 // The viewer stays on the chosen figure while someone is reading or zooming.
-function showExpanded(media, paper, index, count) {
+function showExpanded(media, paper, index, count, film) {
   const item = media.cloneNode();
   const isVideo = item.tagName === 'VIDEO';
   const title = isVideo ? paper.label + ' · ' + item.dataset.name : item.dataset.name.replace('Figure ', 'Figure\u00a0');
@@ -392,14 +400,24 @@ function showExpanded(media, paper, index, count) {
   }
   gallery.querySelector('.counter').textContent = (index + 1) + ' / ' + count;
   gallery.querySelector('.figure-credit').textContent = isVideo ? '' : paper.credit;
+  const isDownload = Boolean(film);
+  sourceLink.toggleAttribute('download', isDownload);
+  sourceLink.querySelector('use').setAttribute('href', isDownload ? '#download' : '#out');
+  sourceLink.target = isDownload ? '_self' : '_blank';
   expanded.querySelector('video')?.pause();
   expanded.classList.toggle('portrait', !isVideo && item.height > item.width);
   if (isVideo) {
     item.controls = true;
-    item.muted = true;
+    if (film) {
+      item.src = film;
+      item.removeAttribute('muted');
+      item.setAttribute('aria-label', title);
+    }
+    item.muted = !film;
     expanded.replaceChildren(item);
-    sourceLink.querySelector('span').textContent = paper.videoCaption || 'Open video';
-    sourceLink.href = paper.videoSource || item.src;
+    const download = film && media.closest('article').querySelector('.download');
+    sourceLink.querySelector('span').textContent = download ? 'Download ' + paper.label + ' DMG' : paper.videoCaption;
+    sourceLink.href = download ? download.href : paper.videoSource;
     item.play().catch(() => {}); // Native controls remain available.
   } else {
     const zoom = document.createElement('button');
@@ -434,7 +452,12 @@ gallery.addEventListener('keydown', event => {
 gallery.addEventListener('close', () => {
   if (gallery.open) return;
   currentGallery = null;
-  expanded.querySelector('video')?.pause();
+  const video = expanded.querySelector('video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
   expanded.replaceChildren();
 });
 

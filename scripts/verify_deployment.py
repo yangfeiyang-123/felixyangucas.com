@@ -12,6 +12,8 @@ COMMIT = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=Tr
 FILES = ['index.html', 'styles.css', 'script.js'] + sorted(
     path.relative_to(ROOT).as_posix() for path in (ROOT / 'assets').rglob('*')
     if path.is_file() and path.suffix in {'.svg', '.png', '.webp', '.mp4', '.woff2', '.bib'}
+) + ['downloads/SHA256SUMS.txt'] + sorted(
+    path.relative_to(ROOT).as_posix() for path in (ROOT / 'downloads').glob('*.dmg')
 )
 
 
