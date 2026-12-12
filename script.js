@@ -155,7 +155,7 @@ function updateNav() {
     if (sections[i].getBoundingClientRect().top <= 130) active = i;
   }
   if (atEnd) {
-    // The final paper can share the last viewport with Contact.
+    // Software and Contact can share the last viewport with a publication.
     const anchor = document.getElementById(location.hash.slice(1));
     const target = sections.indexOf(anchor?.closest('section'));
     active = target >= 0 && !anchor.hidden && anchor.getBoundingClientRect().top >= 0
@@ -198,7 +198,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       target.addEventListener('animationend', () => target.classList.remove('arrive'), { once: true });
     }
   });
-  for (const project of document.querySelectorAll('.project')) {
+  for (const project of document.querySelectorAll('.project, .app')) {
     if (project.getBoundingClientRect().top > innerHeight) arriving.observe(project);
   }
 }
@@ -248,6 +248,8 @@ function createPreview(showcase) {
   showcase.append(controls.content.cloneNode(true));
   const preview = showcase.querySelector('.visual');
   const slides = [...preview.querySelectorAll('[data-name]')];
+  const single = slides.length === 1;
+  showcase.querySelector('.dots').hidden = single;
   const playBadge = preview.querySelector('.play');
   const toggle = showcase.querySelector('.toggle');
   const label = showcase.dataset.label;
@@ -260,7 +262,7 @@ function createPreview(showcase) {
     clearTimeout(slideTimer);
     const item = slides[slide];
     const active = playing && inView && !document.hidden && !document.querySelector('dialog[open]');
-    toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    toggle.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + (single ? 'video' : 'slideshow'));
     toggle.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
     if (playBadge) playBadge.hidden = playing || item.tagName !== 'VIDEO';
     if (!active) {
@@ -308,7 +310,9 @@ function createPreview(showcase) {
     button.addEventListener('click', () => selectSlide(index));
     showcase.querySelector('.dots').append(button);
     item.addEventListener('ended', () => {
-      if (item === slides[slide] && playing && !gallery.open) selectSlide(slide + 1);
+      if (item !== slides[slide] || !playing || gallery.open) return;
+      if (single) playing = false;
+      selectSlide(slide + 1);
     });
     return button;
   });
@@ -335,6 +339,7 @@ function createPreview(showcase) {
     }
   });
 
+  if (single) return { showcase, updatePlayback, selectSlide };
   // A horizontal swipe chooses a slide. A tap opens the larger view.
   let swipe;
   preview.addEventListener('pointerdown', event => {
@@ -382,6 +387,9 @@ function showExpanded(media, paper, index, count) {
   const isVideo = item.tagName === 'VIDEO';
   const title = isVideo ? paper.label + ' · ' + item.dataset.name : item.dataset.name.replace('Figure ', 'Figure\u00a0');
   document.getElementById('demo-title').textContent = title;
+  for (const control of gallery.querySelectorAll('.counter, .previous, .next')) {
+    control.hidden = count === 1;
+  }
   gallery.querySelector('.counter').textContent = (index + 1) + ' / ' + count;
   gallery.querySelector('.figure-credit').textContent = isVideo ? '' : paper.credit;
   expanded.querySelector('video')?.pause();
@@ -390,8 +398,8 @@ function showExpanded(media, paper, index, count) {
     item.controls = true;
     item.muted = true;
     expanded.replaceChildren(item);
-    sourceLink.querySelector('span').textContent = 'Real robot, 3× speed';
-    sourceLink.href = 'https://yanghong-liu.github.io/pridex.html#task-demos';
+    sourceLink.querySelector('span').textContent = paper.videoCaption || 'Open video';
+    sourceLink.href = paper.videoSource || item.src;
     item.play().catch(() => {}); // Native controls remain available.
   } else {
     const zoom = document.createElement('button');
@@ -415,10 +423,10 @@ function showExpanded(media, paper, index, count) {
   }
   expanded.scrollTo(0, 0);
 }
-gallery.querySelector('.previous').addEventListener('click', () => currentGallery.step(-1));
-gallery.querySelector('.next').addEventListener('click', () => currentGallery.step(1));
+gallery.querySelector('.previous').addEventListener('click', () => currentGallery?.step?.(-1));
+gallery.querySelector('.next').addEventListener('click', () => currentGallery?.step?.(1));
 gallery.addEventListener('keydown', event => {
-  if (event.target.matches('video, .expanded [aria-pressed=true]')) return;
+  if (!currentGallery?.step || event.target.matches('video, .expanded [aria-pressed=true]')) return;
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   currentGallery.step(event.key === 'ArrowRight' ? 1 : -1);

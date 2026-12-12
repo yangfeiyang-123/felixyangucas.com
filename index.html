@@ -30,6 +30,9 @@
     <symbol id="mail" viewBox="0 0 24 24">
       <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
     </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
     <symbol id="scholar" viewBox="0 0 24 24">
       <path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/>
     </symbol>
@@ -72,6 +75,7 @@
       <nav class="track" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#research">Publications</a>
+        <a href="#software">Software</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="icon-button theme glass-button" type="button" aria-label="Dark mode" hidden>
@@ -147,7 +151,7 @@
       </article>
 
       <article class="project" id="pridex" data-topic="preprint" aria-labelledby="pridex-title">
-        <div class="showcase" data-label="PriDex" data-credit="Liu et al. · arXiv 2026" role="group" aria-label="PriDex videos and paper figures">
+        <div class="showcase" data-label="PriDex" data-credit="Liu et al. · arXiv 2026" data-video-source="https://yanghong-liu.github.io/pridex.html#task-demos" data-video-caption="Real robot, 3× speed" role="group" aria-label="PriDex videos and paper figures">
           <a class="visual demo-link" href="assets/pridex.mp4" data-dialog="demo" aria-label="View PriDex pouring water at 3× speed">
             <video muted playsinline preload="none" poster="assets/pridex.webp" src="assets/pridex.mp4" data-name="Pouring water" aria-label="Two robot hands lift a bottle and cup, then pour water into the cup at 3× speed."></video>
             <img hidden loading="lazy" src="assets/pridex-method.webp" width="2400" height="1333" data-name="Figure 2 · Method" alt="PriDex extracts motion from video, refines it in simulation, then trains a vision policy for the real robot.">
@@ -214,6 +218,36 @@
             <a href="assets/embc-network.webp" data-dialog="demo" data-figure="2"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Method</a>
             <a href="https://pubmed.ncbi.nlm.nih.gov/41336695/" data-dialog="backhand-detail"><svg class="icon" aria-hidden="true"><use href="#info"/></svg>Overview</a>
             <a href="https://api.crossref.org/works/10.1109/EMBC58623.2025.11254328/transform/application/x-bibtex" data-dialog="backhand-cite"><svg class="icon" aria-hidden="true"><use href="#cite"/></svg>BibTeX</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="software" aria-labelledby="software-title">
+      <h2 id="software-title">Software</h2>
+      <article id="harbor" class="app" aria-labelledby="harbor-title">
+        <img class="app-icon" src="assets/harbor.png" width="80" height="80" alt="Harbor app icon" loading="lazy">
+        <div class="app-info">
+          <h3 id="harbor-title"><a href="https://github.com/yangfeiyang-123/Harbor">Harbor</a> <span class="version">0.36.0</span></h3>
+          <p>I built Harbor to run robotics experiments on remote machines from my Mac. It brings SSH terminals, remote files, a code editor, and simulation viewers into one workspace.</p>
+          <div class="links">
+            <a href="https://github.com/yangfeiyang-123/Harbor"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Source</a>
+            <a href="https://github.com/yangfeiyang-123/Harbor/releases/tag/v0.36.0">Installation guide<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div class="app-actions">
+          <a class="app-download" href="https://github.com/yangfeiyang-123/Harbor/releases/download/v0.36.0/Harbor-0.36.0-macOS-arm64.dmg" aria-label="Download Harbor 0.36.0 for Mac, DMG, 5.6 MB" aria-describedby="harbor-platform">
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download for Mac
+          </a>
+          <p class="platform" id="harbor-platform">Apple silicon · macOS 14+</p>
+        </div>
+      </article>
+      <article id="margin" class="app" aria-labelledby="margin-title">
+        <span class="app-initial" aria-hidden="true">M</span>
+        <div class="app-info">
+          <h3 id="margin-title">Margin</h3>
+          <div class="links">
+            <a href="mailto:yangfeiyang23@mails.ucas.ac.cn?subject=Margin%20download" aria-label="Email Feiyang about downloading Margin"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email for download details</a>
           </div>
         </div>
       </article>

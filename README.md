@@ -40,6 +40,23 @@ third-party embeds are used.
 Before deploying, check keyboard navigation, touch, both themes, publication
 filters, media playback and copying citations and the email address.
 
+## Software videos
+
+Select the finished exports and run the commands below from this checkout.
+The optional importer requires Python 3 and FFmpeg with libx264 and libwebp.
+
+```sh
+python3 scripts/import_promo.py harbor "/path/to/Harbor demo.mov"
+python3 scripts/import_promo.py margin "/path/to/Margin demo.mp4"
+python3 scripts/check.py
+```
+
+Each import replaces the app's icon in its row with a muted preview. The
+script writes a web MP4 and WebP frame to `assets/` and updates `index.html`.
+Use `--poster-time 00:00:04.5` to choose a frame. Original files stay local.
+Check both clips, including their audio, before committing. The importer
+does not publish the changes. The expanded player has native audio controls.
+
 ## Sources and maintenance
 
 - [Feiyang Yang’s Google Scholar profile](https://scholar.google.com/citations?user=Va3lIYUAAAAJ&hl=en)
@@ -80,9 +97,14 @@ filters, media playback and copying citations and the email address.
   original manuscript and private review links are excluded from this site.
 - The existing decorative mechanical hand in the introduction is a generated
   illustration. No publication uses a generated illustration.
-- The previous Software section is preserved in Git at `3c8d22e`. Its [Harbor](https://github.com/yangfeiyang-123/Harbor)
-  icon and license are still in `assets/`. Inter and Source Serif 4 are hosted
-  locally, with SIL Open Font Licenses in `assets/fonts/`. The small
+- [Software](https://felixyangucas.com/#software) follows Publications. The
+  [Harbor](https://github.com/yangfeiyang-123/Harbor) download points directly to
+  the official Apple silicon DMG. When upgrading, verify the release checksum
+  and update the version, file size, installation guide and download URL together.
+  Harbor’s icon and license are in `assets/`. Margin currently links to email
+  for download inquiries.
+- Inter and Source Serif 4 are hosted locally, with SIL Open Font Licenses in
+  `assets/fonts/`. The small
   `name.woff2` file is a Noto Serif CJK SC subset for 杨飞洋.
 
 ## Deployment
