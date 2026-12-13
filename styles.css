@@ -107,9 +107,10 @@ button, a { transition: color .18s, background-color .2s; }
 .track::before {
   content: "";
   position: absolute;
-  inset: 4px auto 4px 0;
+  inset: 0 auto auto 0;
   width: var(--size, 0);
-  transform: translateX(var(--left, 0));
+  height: var(--height, 0);
+  transform: translate(var(--left, 0), var(--top, 0));
   border-radius: inherit;
   background:
     radial-gradient(60% 90% at var(--shine, 27%) -14%, #fff9, transparent),
@@ -147,7 +148,7 @@ button, a { transition: color .18s, background-color .2s; }
   grid-template-columns: 1fr 33%;
   grid-template-areas: "intro hand" "bio hand" "links hand";
   column-gap: 5%;
-  padding-block: 38px 60px;
+  padding-block: 38px 46px;
   isolation: isolate;
 }
 .intro { grid-area: intro; align-self: end; }
@@ -243,6 +244,11 @@ h1 { font-size: clamp(3rem, 5.1vw, 3.85rem); line-height: 1.09; font-weight: 560
 .cube i:nth-child(4) { transform: rotateY(90deg) translateX(50%) rotateY(90deg); }
 .cube i:nth-child(5) { transform: translateY(-50%) rotateX(90deg); --face: #def9ff88; }
 .cube i:nth-child(6) { transform: translateY(50%) rotateX(-90deg); --face: #7ba2ff88; }
+
+/* News */
+#news { margin-bottom: 36px; }
+#news-title { display: flex; align-items: center; gap: 22px; }
+#news-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
 /* Publications */
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
@@ -354,7 +360,7 @@ h3 a { color: inherit; }
 
 /* Software */
 #software { margin-top: 36px; }
-#software .section-heading {
+#software .section-heading, #education-title {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
   align-items: baseline;
@@ -402,8 +408,43 @@ h3 a { color: inherit; }
 .install summary:hover { color: var(--blue); }
 .install p { max-width: 75ch; color: var(--text); margin: 6px 0 10px; }
 
+/* Education */
+#education, #contact { margin-top: 46px; }
+.timeline { --rail: 9rem; margin: 26px 0 0; padding: 0; list-style: none; }
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: 26px;
+}
+.timeline li:not(:last-child) { padding-bottom: 28px; }
+.timeline li::before, .timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: var(--rail);
+  top: 12px;
+  translate: -50% 0;
+}
+.timeline li:not(:last-child)::after { width: 1px; height: 100%; background: var(--line); }
+.timeline li::before {
+  z-index: 1;
+  translate: -50% -50%;
+  width: 6px;
+  height: 6px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.timeline li.expected::before { background: var(--paper); }
+.timeline .period { font-size: .94rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.period span { display: block; font-size: .85rem; font-weight: 450; color: var(--muted); }
+.timeline h3 { font-size: 1.08rem; text-wrap: balance; }
+.timeline .icon { margin-left: .35em; font-size: .78em; color: var(--muted); vertical-align: -.05em; }
+.timeline a:is(:hover,:focus-visible) .icon { color: var(--blue); }
+.timeline div p { margin-top: 4px; font-size: .94rem; text-wrap: pretty; }
+
 /* Contact */
-#contact { margin-top: 46px; }
 #contact p { margin-top: 14px; }
 .email { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 510; }
 .email a { overflow-wrap: anywhere; }
@@ -508,7 +549,8 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
 }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 64px); }
-  .about { grid-template-columns: 1fr 32%; column-gap: 3%; padding-block: 44px 52px; }
+  nav.track a { padding-inline: clamp(10px, 6vw - 30px, 20px); }
+  .about { grid-template-columns: 1fr 32%; column-gap: 3%; padding-block: 44px 40px; }
   .bio { font-size: .972rem; }
   .profile-links { gap: 14px; }
   .profile-links a + a::before { margin-right: 7px; }
@@ -520,11 +562,11 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   .cube { width: 44%; }
   .cube i { background-size: auto, 50% 50%, 50% 50%, auto; }
   .mark { width: 34px; }
-  nav.track a { font-size: .85rem; padding: 7px 13px; }
+  nav.track a { font-size: .85rem; padding: 7px clamp(8px, 6vw - 28px, 13px); }
   .about {
     grid-template-columns: 1fr 25%;
     grid-template-areas: "intro hand" "bio bio" "links links";
-    padding-block: 32px 44px;
+    padding-block: 32px;
   }
   .intro { align-self: center; }
   h1 { font-size: clamp(2.1rem, 7vw, 3rem); }
@@ -535,16 +577,35 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   .project { gap: 18px; padding-block: 23px; }
   h3 { font-size: 1.09rem; }
   .filters button { padding-inline: 10px; }
-  #contact, .footer { margin-top: 38px; }
+  #news { margin-bottom: 28px; }
+  #education, #contact, .footer { margin-top: 38px; }
+  .timeline { --rail: 7.6rem; }
 }
 @media (max-width: 600px) {
+  :root { --bar: 94px; }
+  .bar { grid-template-columns: 1fr min(100% - 100px, 368px) 1fr; }
+  nav.track {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1.3fr;
+    border-radius: 23px;
+    text-align: center;
+  }
+  nav.track a { padding: 8px 0; }
+  #news-title { gap: 16px; }
   .project { grid-template-columns: minmax(0, 1fr); }
   .apps { grid-template-columns: minmax(0, 1fr); margin-top: 22px; gap: 26px; }
   .apps article + article { border-top: 1px solid var(--line); padding-top: 26px; }
   .app-heading { margin-block: 13px 4px; }
   #software { margin-top: 20px; }
-  #software .section-heading { gap: 3px 12px; padding-bottom: 12px; }
+  #software .section-heading, #education-title { gap: 3px 12px; padding-bottom: 12px; }
   #software .section-heading p { font-size: .78rem; }
+  .timeline { --rail: 6px; margin-top: 20px; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); padding-left: 26px; row-gap: 4px; }
+  .timeline li:not(:last-child) { padding-bottom: 22px; }
+  .timeline .period { font-size: .87rem; }
+  .period span { display: inline; }
+  .timeline h3 { font-size: 1.03rem; }
+  .timeline div p { font-size: .9rem; line-height: 1.55; }
   .dots button { width: 26px; height: 36px; }
   .transport > button { width: 36px; height: 36px; }
   .links { gap: 4px 16px; }
@@ -565,11 +626,10 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   .profile-links a + a::before { margin-right: 5px; }
 }
 @media (max-width: 480px) {
-  :root { --bar: 58px; }
   .wrap { width: calc(100% - 36px); }
-  .bar { width: calc(100% - 24px); }
+  .bar { width: calc(100% - 24px); grid-template-columns: 1fr calc(100% - 90px) 1fr; }
   .mark { width: 30px; }
-  nav.track a { font-size: clamp(.75rem, 3.2vw, .79rem); padding: 8px clamp(5px, 6vw - 17px, 11px); }
+  nav.track a { font-size: clamp(.78rem, 3.32vw, .84rem); }
   .theme { width: 36px; height: 36px; font-size: .95rem; }
   .about { grid-template-columns: 1fr 29%; column-gap: 0; padding-top: 24px; }
   h1 { font-size: 8.25vw; }
@@ -585,9 +645,8 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
 }
 @media (max-width: 374px) {
   .wrap { width: calc(100% - 28px); }
-  .bar { width: calc(100% - 20px); }
+  .bar { width: calc(100% - 20px); grid-template-columns: 1fr calc(100% - 78px) 1fr; }
   .about { grid-template-columns: 1fr 26%; }
-  nav.track a { padding-inline: 5px; }
   nav.track a, .filters button { font-size: .74rem; }
   .filters button { padding-inline: 6px; }
   .links { font-size: .78rem; column-gap: 9px; }
@@ -596,10 +655,6 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   .email { font-size: .9rem; }
   .theme { width: 32px; height: 32px; }
   h2 { font-size: 1.72rem; }
-}
-@media (max-width: 349px) {
-  .bar { grid-template-columns: auto 1fr auto; }
-  .mark { display: none; }
 }
 
 @keyframes enter {
@@ -618,6 +673,9 @@ pre { font: .85rem/1.65 monospace; white-space: pre-wrap; overflow-wrap: anywher
   .apps article:hover .app-heading img { transform: translateY(-2px) scale(1.035); }
   .apps .download:hover .icon { transform: translateY(2px); }
   .arrive { animation: enter .46s var(--ease); }
+  .timeline li::before, .timeline .icon { transition: transform .3s var(--spring), color .2s; }
+  .timeline li:is(:hover,:focus-within)::before { transform: scale(1.25); }
+  .timeline a:is(:hover,:focus-visible) .icon { transform: translate(2px, -2px); }
   .apps .visual:is(:hover,:focus-visible) video { transform: scale(1.035); }
   dialog[open] { animation: rise .42s var(--ease); }
   dialog[open]::backdrop { animation: fade .2s; }

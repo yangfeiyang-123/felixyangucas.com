@@ -4,6 +4,15 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Land directly on a shared section link so its initial scroll cannot
+// interrupt the first keyboard or pointer navigation.
+if (location.hash) {
+  root.style.scrollBehavior = 'auto';
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => root.style.removeProperty('scroll-behavior'));
+  }, { once: true });
+}
+
 // Move a shared lens between unequal-width labels. Native links and buttons
 // keep their usual keyboard and click behavior when no drag takes place.
 function glassTrack(track) {
@@ -13,21 +22,27 @@ function glassTrack(track) {
   const position = item => {
     if (!item || drag) return;
     track.style.setProperty('--left', item.offsetLeft + 'px');
+    track.style.setProperty('--top', item.offsetTop + 'px');
     track.style.setProperty('--size', item.offsetWidth + 'px');
+    track.style.setProperty('--height', item.offsetHeight + 'px');
   };
   function reset() {
     drag = null;
     track.classList.remove('dragging');
     position(selected());
   }
-  function nearest(x) {
-    const distance = item => Math.abs(item.offsetLeft + item.offsetWidth / 2 - x);
+  function nearest(x, y) {
+    // The navigation wraps onto two rows on phones.
+    const distance = item => Math.hypot(
+      item.offsetLeft + item.offsetWidth / 2 - x,
+      item.offsetTop + item.offsetHeight / 2 - y
+    );
     return items.reduce((a, b) => distance(a) < distance(b) ? a : b);
   }
 
   track.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button || event.target !== selected()) return;
-    drag = { id: event.pointerId, item: event.target, x: event.clientX };
+    drag = { id: event.pointerId, item: event.target, x: event.clientX, y: event.clientY };
   });
   track.addEventListener('pointermove', event => {
     const bounds = track.getBoundingClientRect();
@@ -35,15 +50,16 @@ function glassTrack(track) {
     if (!reducedMotion.matches) track.style.setProperty('--shine', (x / bounds.width * 100) + '%');
     if (drag?.id !== event.pointerId) return;
     const delta = event.clientX - drag.x;
-    if (!drag.active && Math.abs(delta) < 6) return;
+    if (!drag.active && Math.hypot(delta, event.clientY - drag.y) < 6) return;
     drag.active = true;
     track.setPointerCapture(event.pointerId);
     track.classList.add('dragging');
-    drag.destination = nearest(x);
+    drag.destination = nearest(x, event.clientY - bounds.top);
     const width = drag.destination.offsetWidth;
     const center = drag.item.offsetLeft + drag.item.offsetWidth / 2 + delta;
     const left = Math.max(2, Math.min(center - width / 2, bounds.width - width - 2));
     track.style.setProperty('--left', left + 'px');
+    track.style.setProperty('--top', drag.destination.offsetTop + 'px');
     track.style.setProperty('--size', width + 'px');
   });
   track.addEventListener('pointerup', event => {
@@ -155,7 +171,7 @@ function updateNav() {
     if (sections[i].getBoundingClientRect().top <= 130) active = i;
   }
   if (atEnd) {
-    // Software and Contact can share the last viewport with a publication.
+    // Short sections can share the last viewport. Respect a visible anchor.
     const anchor = document.getElementById(location.hash.slice(1));
     const target = sections.indexOf(anchor?.closest('section'));
     active = target >= 0 && !anchor.hidden && anchor.getBoundingClientRect().top >= 0
@@ -198,8 +214,8 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       target.addEventListener('animationend', () => target.classList.remove('arrive'), { once: true });
     }
   });
-  for (const project of document.querySelectorAll('.project, .apps article')) {
-    if (project.getBoundingClientRect().top > innerHeight) arriving.observe(project);
+  for (const item of document.querySelectorAll('.project, .apps article, .timeline li')) {
+    if (item.getBoundingClientRect().top > innerHeight) arriving.observe(item);
   }
 }
 
