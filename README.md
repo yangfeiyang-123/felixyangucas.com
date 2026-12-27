@@ -18,11 +18,9 @@ Edit the English content in `index.html`, layout in `styles.css`, and behavior i
 ## Interaction and accessibility
 
 The introductory links reveal the relevant publication even if it was
-filtered out. Both navigation and publication filters have a sliding glass
-indicator inspired by [Liquid Glass UI](https://liquidglass.onemorethink.dev/).
-Drag the selected indicator, tap any label or use the keyboard. The
-illustration's cube rotates on drag, click or arrow keys. The system motion
-preference disables automatic movement and animated transitions.
+filtered out. Navigation and publication filters use text links and buttons.
+The introduction is text-only. Old links to #news land above publications.
+The system motion preference disables automatic movement and transitions.
 
 Without JavaScript, links open the papers, PriDex demo, cover figures,
 methods and citations directly. With scripting enabled, native dialogs show the gallery,
@@ -94,8 +92,6 @@ controls. The same download is available below the expanded player.
   (Figure 2), stamping example (Figure 1), action errors (Figure 4) and
   attention maps (Figure 5). The results dialog uses Tables 1 and 2. The
   original manuscript and private review links are excluded from this site.
-- The existing decorative mechanical hand in the introduction is a generated
-  illustration. No publication uses a generated illustration.
 - [Harbor](https://github.com/yangfeiyang-123/Harbor/releases/tag/v0.36.0) links
   to its GitHub release DMG. [Margin](https://margin-reader.neon-dace-3472.chatgpt.site/)
   uses the app from public release `2909ec076712` (0.3.1 build 4), repackaged
