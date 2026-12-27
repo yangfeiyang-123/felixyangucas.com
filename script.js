@@ -13,133 +13,6 @@ if (location.hash) {
   }, { once: true });
 }
 
-// Move a shared lens between unequal-width labels. Native links and buttons
-// keep their usual keyboard and click behavior when no drag takes place.
-function glassTrack(track) {
-  const items = [...track.children];
-  let drag;
-  const selected = () => track.querySelector('[aria-current], [aria-pressed=true]');
-  const position = item => {
-    if (!item || drag) return;
-    track.style.setProperty('--left', item.offsetLeft + 'px');
-    track.style.setProperty('--top', item.offsetTop + 'px');
-    track.style.setProperty('--size', item.offsetWidth + 'px');
-    track.style.setProperty('--height', item.offsetHeight + 'px');
-  };
-  function reset() {
-    drag = null;
-    track.classList.remove('dragging');
-    position(selected());
-  }
-  function nearest(x, y) {
-    // The navigation wraps onto two rows on phones.
-    const distance = item => Math.hypot(
-      item.offsetLeft + item.offsetWidth / 2 - x,
-      item.offsetTop + item.offsetHeight / 2 - y
-    );
-    return items.reduce((a, b) => distance(a) < distance(b) ? a : b);
-  }
-
-  track.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button || event.target !== selected()) return;
-    drag = { id: event.pointerId, item: event.target, x: event.clientX, y: event.clientY };
-  });
-  track.addEventListener('pointermove', event => {
-    const bounds = track.getBoundingClientRect();
-    const x = event.clientX - bounds.left;
-    if (!reducedMotion.matches) track.style.setProperty('--shine', (x / bounds.width * 100) + '%');
-    if (drag?.id !== event.pointerId) return;
-    const delta = event.clientX - drag.x;
-    if (!drag.active && Math.hypot(delta, event.clientY - drag.y) < 6) return;
-    drag.active = true;
-    track.setPointerCapture(event.pointerId);
-    track.classList.add('dragging');
-    drag.destination = nearest(x, event.clientY - bounds.top);
-    const width = drag.destination.offsetWidth;
-    const center = drag.item.offsetLeft + drag.item.offsetWidth / 2 + delta;
-    const left = Math.max(2, Math.min(center - width / 2, bounds.width - width - 2));
-    track.style.setProperty('--left', left + 'px');
-    track.style.setProperty('--top', drag.destination.offsetTop + 'px');
-    track.style.setProperty('--size', width + 'px');
-  });
-  track.addEventListener('pointerup', event => {
-    if (drag?.id !== event.pointerId) return;
-    const destination = drag.destination;
-    reset();
-    // Pointer capture routes the ensuing native click to the track itself.
-    if (destination && destination !== selected()) destination.click();
-  });
-  track.addEventListener('pointercancel', reset);
-  track.addEventListener('pointerleave', () => {
-    if (!drag?.active) reset();
-  });
-
-  const observer = new ResizeObserver(() => position(selected()));
-  for (const item of items) observer.observe(item);
-  return position;
-}
-const placeNav = glassTrack(document.querySelector('nav'));
-const placeFilter = glassTrack(document.querySelector('.filters'));
-
-// Keep drag angles unwrapped so the cube can turn through multiple revolutions.
-const orbit = document.querySelector('.orbit');
-const hand = orbit.parentElement;
-let yaw = 45;
-let pitch = -35.26;
-let grab;
-let moved = false;
-function rotateCube() {
-  orbit.style.setProperty('--turn', yaw + 'deg');
-  orbit.style.setProperty('--pitch', pitch + 'deg');
-}
-orbit.hidden = false;
-orbit.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button) return;
-  orbit.setPointerCapture(event.pointerId);
-  grab = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch };
-  moved = false;
-  orbit.classList.add('dragging');
-});
-orbit.addEventListener('pointermove', event => {
-  if (event.pointerId !== grab?.id) return;
-  const dx = event.clientX - grab.x;
-  const dy = event.clientY - grab.y;
-  if (Math.hypot(dx, dy) > 4) moved = true;
-  if (!moved) return;
-  yaw = grab.yaw + dx * 1.3;
-  pitch = grab.pitch - dy * 1.3;
-  rotateCube();
-});
-orbit.addEventListener('lostpointercapture', () => {
-  grab = null;
-  orbit.classList.remove('dragging');
-});
-orbit.addEventListener('click', event => {
-  if (event.detail && moved) return;
-  yaw += 120;
-  pitch = -35.26;
-  rotateCube();
-});
-orbit.addEventListener('keydown', event => {
-  const directions = { ArrowRight: [30, 0], ArrowLeft: [-30, 0], ArrowDown: [0, -30], ArrowUp: [0, 30] };
-  const step = directions[event.key];
-  if (!step) return;
-  event.preventDefault();
-  yaw += step[0];
-  pitch += step[1];
-  rotateCube();
-});
-hand.addEventListener('pointermove', event => {
-  if (reducedMotion.matches || event.pointerType !== 'mouse') return;
-  const bounds = hand.getBoundingClientRect();
-  hand.style.setProperty('--glow-x', (event.clientX - bounds.left - bounds.width / 2) * .24 + 'px');
-  hand.style.setProperty('--glow-y', (event.clientY - bounds.top - bounds.height / 2) * .24 + 'px');
-});
-hand.addEventListener('pointerleave', () => {
-  hand.style.removeProperty('--glow-x');
-  hand.style.removeProperty('--glow-y');
-});
-
 function updateThemeButton() {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
   theme.setAttribute('aria-pressed', dark);
@@ -153,12 +26,7 @@ function switchTheme() {
   updateThemeButton();
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
 }
-theme.addEventListener('click', () => {
-  if (!document.startViewTransition || reducedMotion.matches) return switchTheme();
-  const box = theme.getBoundingClientRect();
-  root.style.setProperty('--origin', (box.left + box.width / 2) + 'px ' + (box.top + box.height / 2) + 'px');
-  document.startViewTransition(switchTheme);
-});
+theme.addEventListener('click', switchTheme);
 
 // Keep the active link in sync with short sections that share the last screen.
 const nav = [...document.querySelectorAll('nav a')];
@@ -181,7 +49,6 @@ function updateNav() {
   currentLink?.removeAttribute('aria-current');
   currentLink = nav[active];
   currentLink.setAttribute('aria-current', 'location');
-  placeNav(currentLink);
 }
 updateNav();
 window.addEventListener('scroll', updateNav, { passive: true });
@@ -200,39 +67,14 @@ function filterProjects(topic) {
   }
   const count = projects.filter(project => !project.hidden).length;
   document.getElementById('result-count').textContent = count === 1 ? '1 publication shown' : count + ' publications shown';
-  placeFilter(filters.querySelector('[aria-pressed=true]'));
   updateNav();
 }
 
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  // Already visible entries stay put. Each new row eases in just once.
-  const arriving = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      arriving.unobserve(target);
-      target.classList.add('arrive');
-      target.addEventListener('animationend', () => target.classList.remove('arrive'), { once: true });
-    }
-  });
-  for (const item of document.querySelectorAll('.project, .apps article, .timeline li')) {
-    if (item.getBoundingClientRect().top > innerHeight) arriving.observe(item);
-  }
-}
-
 filters.hidden = false;
-placeFilter(filters.querySelector('[aria-pressed=true]'));
 for (const button of filters.children) {
   button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') return;
     filterProjects(button.dataset.filter);
-    if (reducedMotion.matches) return;
-    const visible = projects.filter(item => !item.hidden);
-    visible.forEach((item, i) => {
-      item.animate([
-        { opacity: .5, transform: 'translateY(10px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 315, delay: i * 35, easing: 'ease-out', fill: 'backwards' });
-    });
   });
 }
 for (const link of document.querySelectorAll('.bio a')) {
